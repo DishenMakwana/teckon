@@ -1,3 +1,4 @@
+import HoverCard from "@/components/ui/HoverCard";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,7 +17,7 @@ import {
 } from "lucide-react";
 import BreadcrumbBar from "@/components/ui/BreadcrumbBar";
 import { Founder, Pillar, ValueItem } from "@/types/about";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
 import { getYearsOfExperience } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -155,7 +156,6 @@ export default function AboutPage(): React.JSX.Element {
             fill
             sizes="100vw"
             className="object-cover"
-            priority
           />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -181,7 +181,7 @@ export default function AboutPage(): React.JSX.Element {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {pillars.map((p) => {
+            {pillars.map((p: Pillar): React.JSX.Element => {
               const Icon = p.icon;
               return (
                 <div
@@ -223,56 +223,58 @@ export default function AboutPage(): React.JSX.Element {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            {founders.map((founder) => (
-              <article
-                key={founder.name}
-                className="group overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-sm hover:shadow-[0_24px_48px_rgba(0,0,0,0.04)] hover:border-slate-300/60 transition-all duration-500"
-              >
-                <div className="grid min-h-[420px] sm:grid-cols-[0.9fr_1.1fr]">
-                  <div className="relative min-h-[320px] bg-slate-50 overflow-hidden">
-                    <Image
-                      src={founder.image}
-                      alt={founder.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 25vw"
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  </div>
-                  <div className="flex flex-col justify-between p-7">
-                    <div>
-                      <div className="mb-5 inline-flex rounded-full bg-[#FFBE00]/20 px-3 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-[#9A3412]">
-                        {founder.focus}
-                      </div>
-                      <h3 className="text-3xl font-black text-[#111111]">
-                        {founder.name}
-                      </h3>
-                      <p className="mt-1 text-sm font-bold text-slate-500">
-                        {founder.role}
-                      </p>
-                      <p className="mt-6 text-sm leading-7 text-slate-600">
-                        {founder.note}
-                      </p>
+            {founders.map(
+              (founder: Founder): React.JSX.Element => (
+                <article
+                  key={founder.name}
+                  className="group overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-sm hover:shadow-[0_24px_48px_rgba(0,0,0,0.04)] hover:border-slate-300/60 transition-all duration-500"
+                >
+                  <div className="grid min-h-[420px] sm:grid-cols-[0.9fr_1.1fr]">
+                    <div className="relative min-h-[320px] bg-slate-50 overflow-hidden">
+                      <Image
+                        src={founder.image}
+                        alt={founder.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 25vw"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </div>
-                    <div>
-                      <div className="mt-8 h-px bg-slate-100 w-full" />
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                        <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-400">
-                          Shreeji Hydraulics
+                    <div className="flex flex-col justify-between p-7">
+                      <div>
+                        <div className="mb-5 inline-flex rounded-full bg-[#FFBE00]/20 px-3 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-[#9A3412]">
+                          {founder.focus}
+                        </div>
+                        <h3 className="text-3xl font-black text-[#111111]">
+                          {founder.name}
+                        </h3>
+                        <p className="mt-1 text-sm font-bold text-slate-500">
+                          {founder.role}
                         </p>
-                        <a
-                          href={`tel:${founder.phone.replace(/\s+/g, "")}`}
-                          className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#111111] hover:bg-[#FFBE00] px-4.5 py-2.5 text-xs font-black uppercase tracking-wider text-white hover:text-[#111111] transition-all duration-300 shadow-sm hover:shadow-[0_8px_20px_rgba(255,190,0,0.3)] hover:-translate-y-0.5 active:translate-y-0"
-                        >
-                          <Phone className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:rotate-12" />
-                          <span>{founder.phone}</span>
-                        </a>
+                        <p className="mt-6 text-sm leading-7 text-slate-600">
+                          {founder.note}
+                        </p>
+                      </div>
+                      <div>
+                        <div className="mt-8 h-px bg-slate-100 w-full" />
+                        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                          <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-400">
+                            Shreeji Hydraulics
+                          </p>
+                          <a
+                            href={`tel:${founder.phone.replace(/\s+/g, "")}`}
+                            className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#111111] hover:bg-[#FFBE00] px-4.5 py-2.5 text-xs font-black uppercase tracking-wider text-white hover:text-[#111111] transition-all duration-300 shadow-sm hover:shadow-[0_8px_20px_rgba(255,190,0,0.3)] hover:-translate-y-0.5 active:translate-y-0"
+                          >
+                            <Phone className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:rotate-12" />
+                            <span>{founder.phone}</span>
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              )
+            )}
           </div>
         </div>
       </section>
@@ -324,7 +326,7 @@ export default function AboutPage(): React.JSX.Element {
               <div className="absolute left-[60px] md:left-[68px] -translate-x-1/2 top-14 md:top-[68px] bottom-28 md:bottom-32 w-0.5 border-l-2 border-dashed border-slate-300 pointer-events-none hidden sm:block" />
 
               {/* Vision Card */}
-              <div className="group relative bg-slate-50/30 border border-slate-200/60 rounded-3xl p-8 md:p-10 hover:bg-white hover:border-teckon-blue/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(11,15,25,0.04)] overflow-hidden flex flex-col sm:flex-row gap-6 items-start">
+              <HoverCard className="group relative bg-slate-50/30 border border-slate-200/60 rounded-3xl p-8 md:p-10 hover:bg-white hover:border-teckon-blue/30 transition-[box-shadow,background-color,border-color] duration-500 hover:shadow-[0_20px_40px_rgba(11,15,25,0.04)] overflow-hidden flex flex-col sm:flex-row gap-6 items-start">
                 <span className="absolute right-6 bottom-4 text-7xl font-mono font-black text-slate-200/20 select-none group-hover:text-teckon-blue/5 transition-colors duration-300 uppercase pointer-events-none">
                   Vision
                 </span>
@@ -341,10 +343,10 @@ export default function AboutPage(): React.JSX.Element {
                     every client nationwide.&rdquo;
                   </p>
                 </div>
-              </div>
+              </HoverCard>
 
               {/* Mission Card */}
-              <div className="group relative bg-slate-50/30 border border-slate-200/60 rounded-3xl p-8 md:p-10 hover:bg-white hover:border-[#FF6B35]/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(11,15,25,0.04)] overflow-hidden flex flex-col sm:flex-row gap-6 items-start">
+              <HoverCard className="group relative bg-slate-50/30 border border-slate-200/60 rounded-3xl p-8 md:p-10 hover:bg-white hover:border-[#FF6B35]/30 transition-[box-shadow,background-color,border-color] duration-500 hover:shadow-[0_20px_40px_rgba(11,15,25,0.04)] overflow-hidden flex flex-col sm:flex-row gap-6 items-start">
                 <span className="absolute right-6 bottom-4 text-7xl font-mono font-black text-slate-200/20 select-none group-hover:text-[#FF6B35]/5 transition-colors duration-300 uppercase pointer-events-none">
                   Mission
                 </span>
@@ -362,7 +364,7 @@ export default function AboutPage(): React.JSX.Element {
                     customer satisfaction.&rdquo;
                   </p>
                 </div>
-              </div>
+              </HoverCard>
             </div>
           </div>
         </div>
@@ -379,7 +381,7 @@ export default function AboutPage(): React.JSX.Element {
             <h2 className="text-4xl font-black text-white">Our Core Values</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {values.map((v) => {
+            {values.map((v: ValueItem): React.JSX.Element => {
               const Icon = v.icon;
               return (
                 <div

@@ -1,3 +1,4 @@
+import HoverCard from "@/components/ui/HoverCard";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,7 +16,7 @@ import {
 } from "lucide-react";
 import BreadcrumbBar from "@/components/ui/BreadcrumbBar";
 import { StepItem, CertItem } from "@/types/quality";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/quality" },
@@ -133,7 +134,6 @@ export default function QualityPage(): React.JSX.Element {
             fill
             sizes="100vw"
             className="object-cover"
-            priority
           />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -166,12 +166,12 @@ export default function QualityPage(): React.JSX.Element {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {steps.map((step) => {
+            {steps.map((step: StepItem): React.JSX.Element => {
               const Icon = step.icon;
               return (
-                <div
+                <HoverCard
                   key={step.num}
-                  className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between"
+                  className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-[box-shadow,background-color,border-color] duration-300 relative overflow-hidden group flex flex-col justify-between"
                 >
                   <span className="absolute right-6 top-4 text-6xl font-mono font-black text-[#FFBE00]/10 select-none group-hover:text-[#FFBE00]/25 transition-colors duration-300">
                     {step.num}
@@ -188,7 +188,7 @@ export default function QualityPage(): React.JSX.Element {
                     </p>
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#FFBE00] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
-                </div>
+                </HoverCard>
               );
             })}
           </div>
@@ -207,7 +207,7 @@ export default function QualityPage(): React.JSX.Element {
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {certs.map((cert) => {
+            {certs.map((cert: CertItem): React.JSX.Element => {
               const Icon = cert.icon;
               return (
                 <div
