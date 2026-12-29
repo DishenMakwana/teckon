@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ProductCategory, NavLink } from "@/types/navbar";
+import BrandLogo from "@/components/ui/BrandLogo";
+import { triggerPreloader } from "@/components/layout/preloaderConfig";
 
 const productCategories: ProductCategory[] = [
   {
@@ -55,7 +57,7 @@ const productCategories: ProductCategory[] = [
     icon: Hammer,
   },
   {
-    name: "L&T / JD / L770",
+    name: "L&T / JD (Tata JD)",
     href: "/products?category=l770",
     desc: "Compatible loader spares & seal kits",
     icon: Zap,
@@ -133,42 +135,28 @@ export default function Navbar(): React.JSX.Element {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white shadow-lg border-b border-gray-100"
-          : "bg-white border-b border-gray-200"
+      className={`sticky top-0 z-50 bg-teckon-dark-blue text-white border-b border-white/10 transition-all duration-300 ${
+        scrolled ? "shadow-xl shadow-black/40" : ""
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="bg-[#FFBE00] text-[#0B0F19] px-3.5 py-1.5 rounded-lg font-black text-lg tracking-tight group-hover:bg-[#1E293B] group-hover:text-white transition-colors inline-flex items-center">
-              <span>TECKON</span>
-              <svg
-                viewBox="0 0 16 16"
-                className="w-[13px] h-[13px] sm:w-[14px] sm:h-[14px] ml-0.5 -mt-2 shrink-0"
-                fill="none"
-                aria-label="Registered"
-              >
-                <circle
-                  cx="8"
-                  cy="8"
-                  r="6.8"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-                <path
-                  d="M6 4.5H9.2C10.2 4.5 11 5.2 11 6.1C11 6.9 10.4 7.5 9.7 7.7L11.2 11.5H9.7L8.4 8H7.3V11.5H6V4.5ZM7.3 6.9H9C9.5 6.9 9.8 6.6 9.8 6.2C9.8 5.8 9.5 5.6 9 5.6H7.3V6.9Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </div>
+          <Link
+            href="/"
+            onClick={triggerPreloader}
+            className="flex items-center gap-2.5 group shrink-0"
+          >
+            <BrandLogo
+              variant="yellow"
+              preload
+              className="h-9 sm:h-10 w-auto transition-opacity duration-200 group-hover:opacity-90"
+            />
             <div className="hidden sm:block">
-              <div className="text-[#1E293B] font-bold text-sm leading-tight">
+              <div className="text-white font-bold text-sm leading-tight">
                 Quality Spares
               </div>
-              <div className="text-gray-500 text-xs">Shreeji Hydraulics</div>
+              <div className="text-white/70 text-xs">Shreeji Hydraulics</div>
             </div>
           </Link>
 
@@ -180,16 +168,16 @@ export default function Navbar(): React.JSX.Element {
                     key={link.name}
                     ref={dropdownRef}
                     className="relative"
-                    onMouseEnter={() => setDropdownOpen(true)}
-                    onMouseLeave={() => setDropdownOpen(false)}
+                    onMouseEnter={(): void => setDropdownOpen(true)}
+                    onMouseLeave={(): void => setDropdownOpen(false)}
                   >
                     <Link
                       href={link.href}
-                      onClick={() => setDropdownOpen(false)}
-                      className={`flex items-center gap-1 px-3 py-2 rounded-lg text-base font-bold transition-colors ${
+                      onClick={(): void => setDropdownOpen(false)}
+                      className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
                         pathname.startsWith("/products")
-                          ? "text-[#1E293B] bg-slate-100"
-                          : "text-gray-700 hover:text-[#1E293B] hover:bg-gray-50"
+                          ? "text-[#FFBE00] bg-white/10 font-bold"
+                          : "text-white/70 hover:text-[#FFBE00] hover:bg-white/5"
                       }`}
                     >
                       {link.name}
@@ -209,21 +197,21 @@ export default function Navbar(): React.JSX.Element {
                             stiffness: 380,
                             damping: 30,
                           }}
-                          className="absolute top-full left-1/2 -translate-x-[35%] w-[720px] bg-white/95 backdrop-blur-xl shadow-2xl border border-slate-100 rounded-3xl overflow-hidden mt-3 p-6 z-50 grid grid-cols-12 gap-6 before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3"
+                          className="absolute top-full left-1/2 -translate-x-[35%] w-[720px] bg-teckon-dark-blue/95 backdrop-blur-xl shadow-2xl shadow-black/60 border border-white/10 rounded-3xl overflow-hidden mt-3 p-6 z-50 grid grid-cols-12 gap-6 before:content-[''] before:absolute before:-top-3 before:left-0 before:right-0 before:h-3"
                         >
                           {/* Categories List */}
                           <div className="col-span-8">
-                            <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
-                              <span className="text-[10px] font-mono text-slate-500 font-bold uppercase tracking-wider">
+                            <div className="flex justify-between items-center mb-4 pb-2 border-b border-white/10">
+                              <span className="text-xs font-bold text-[#FFBE00] uppercase tracking-wider">
                                 Category Catalog
                               </span>
                               <Link
                                 href="/products"
-                                onClick={() => setDropdownOpen(false)}
-                                className="text-xs font-bold text-teckon-orange hover:text-teckon-orange/90 transition-colors flex items-center gap-1 group/all"
+                                onClick={(): void => setDropdownOpen(false)}
+                                className="text-xs font-bold text-white/80 hover:text-[#FFBE00] transition-colors flex items-center gap-1 group/all"
                               >
                                 View All Products
-                                <span className="group-hover:translate-x-0.5 transition-transform">
+                                <span className="group-hover/all:translate-x-0.5 transition-transform">
                                   →
                                 </span>
                               </Link>
@@ -236,17 +224,17 @@ export default function Navbar(): React.JSX.Element {
                                     key={item.name}
                                     href={item.href}
                                     rel="nofollow"
-                                    onClick={() => setDropdownOpen(false)}
-                                    className="flex gap-3.5 p-2 rounded-2xl hover:bg-slate-50 transition-all duration-200 group/item"
+                                    onClick={(): void => setDropdownOpen(false)}
+                                    className="flex gap-3.5 p-2 rounded-2xl hover:bg-white transition-all duration-200 group/item"
                                   >
-                                    <div className="w-10 h-10 rounded-xl bg-slate-50 text-slate-600 flex items-center justify-center group-hover/item:bg-[#FFBE00]/10 group-hover/item:text-[#FFBE00] transition-colors shrink-0">
+                                    <div className="w-10 h-10 rounded-xl bg-white/10 text-white/80 flex items-center justify-center group-hover/item:bg-[#0B0F19] group-hover/item:text-[#FFBE00] transition-colors shrink-0">
                                       <item.icon size={18} />
                                     </div>
                                     <div>
-                                      <div className="text-sm font-bold text-[#1E293B] group-hover/item:text-teckon-orange transition-colors">
+                                      <div className="text-sm font-bold text-white group-hover/item:text-[#0B0F19] transition-colors">
                                         {item.name}
                                       </div>
-                                      <div className="text-[11px] text-gray-500 font-medium leading-normal mt-0.5">
+                                      <div className="text-[11px] text-white/60 group-hover/item:text-[#0B0F19]/70 font-medium leading-normal mt-0.5 transition-colors">
                                         {item.desc}
                                       </div>
                                     </div>
@@ -258,30 +246,30 @@ export default function Navbar(): React.JSX.Element {
 
                           {/* Interactive Calculator Sidebar Callout */}
                           <div className="col-span-4 flex flex-col">
-                            <div className="bg-[#0B0F19] rounded-2xl p-5 relative overflow-hidden flex flex-col justify-between h-full border border-white/5 shadow-inner">
+                            <div className="bg-white rounded-2xl p-5 relative overflow-hidden flex flex-col justify-between h-full border border-[#0B0F19]/10 shadow-lg">
                               {/* Grid bg overlay */}
-                              <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:12px_12px] pointer-events-none" />
+                              <div className="absolute inset-0 bg-[linear-gradient(to_right,#0b0f1908_1px,transparent_1px),linear-gradient(to_bottom,#0b0f1908_1px,transparent_1px)] bg-[size:12px_12px] pointer-events-none" />
                               {/* Glow accent */}
-                              <div className="absolute -right-8 -bottom-8 w-24 h-24 bg-[#FFBE00]/10 rounded-full blur-xl pointer-events-none" />
+                              <div className="absolute -right-8 -bottom-8 w-24 h-24 bg-[#FFBE00]/20 rounded-full blur-xl pointer-events-none" />
 
                               <div className="relative z-10">
-                                <span className="text-[9px] font-mono text-[#FFBE00] uppercase tracking-wider font-extrabold bg-[#FFBE00]/10 px-2.5 py-1 rounded-md">
+                                <span className="text-[9px] font-mono text-[#FFBE00] uppercase tracking-wider font-extrabold bg-[#0B0F19] px-2.5 py-1 rounded-md">
                                   Interactive Tool
                                 </span>
-                                <h4 className="text-white font-black text-base mt-4 leading-tight">
+                                <h4 className="text-[#0B0F19] font-black text-base mt-4 leading-tight">
                                   Telemetry &amp; Force Bench
                                 </h4>
-                                <p className="text-slate-400 text-[11px] mt-2.5 leading-relaxed font-medium">
+                                <p className="text-[#0B0F19]/70 text-[11px] mt-2.5 leading-relaxed font-medium">
                                   Simulate bore, rod, and stroke dimensions to
                                   calculate operating forces in real-time.
                                 </p>
                               </div>
 
-                              <div className="relative z-10 mt-6 pt-4 border-t border-white/5">
+                              <div className="relative z-10 mt-6 pt-4 border-t border-[#0B0F19]/10">
                                 <Link
                                   href="/#diagnostics"
-                                  onClick={() => setDropdownOpen(false)}
-                                  className="inline-flex items-center gap-1.5 text-xs text-[#FFBE00] hover:text-[#d99e00] font-bold group/btn"
+                                  onClick={(): void => setDropdownOpen(false)}
+                                  className="inline-flex items-center gap-1.5 text-xs text-[#0B0F19] hover:text-teckon-orange font-bold transition-colors group/btn"
                                 >
                                   Launch Calculator
                                   <span className="group-hover/btn:translate-x-1 transition-transform">
@@ -299,10 +287,10 @@ export default function Navbar(): React.JSX.Element {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className={`px-3 py-2 rounded-lg text-base font-bold transition-colors ${
+                    className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
                       pathname === link.href
-                        ? "text-[#1E293B] bg-slate-100 font-black"
-                        : "text-gray-700 hover:text-[#1E293B] hover:bg-gray-50"
+                        ? "text-[#FFBE00] bg-white/10 font-bold"
+                        : "text-white/70 hover:text-[#FFBE00] hover:bg-white/5"
                     }`}
                   >
                     {link.name}
@@ -325,8 +313,8 @@ export default function Navbar(): React.JSX.Element {
               Get Quote
             </Link>
             <button
-              className="lg:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
-              onClick={() => setMobileOpen(!mobileOpen)}
+              className="lg:hidden p-2 text-white/80 hover:text-[#FFBE00] hover:bg-white/10 rounded-lg transition-colors"
+              onClick={(): void => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -343,41 +331,33 @@ export default function Navbar(): React.JSX.Element {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/40 z-40 lg:hidden"
-              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 bg-black/60 z-40 lg:hidden"
+              onClick={(): void => setMobileOpen(false)}
             />
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed right-0 top-0 h-full w-80 bg-white shadow-2xl z-50 lg:hidden overflow-y-auto"
+              className="fixed right-0 top-0 h-full w-80 bg-teckon-dark-blue text-white shadow-2xl border-l border-white/10 z-50 lg:hidden overflow-y-auto"
             >
-              <div className="p-4 border-b border-gray-100 flex items-center justify-between">
-                <div className="bg-[#FFBE00] text-[#0B0F19] px-3.5 py-1.5 rounded-lg font-black text-lg tracking-tight inline-flex items-center">
-                  <span>TECKON</span>
-                  <svg
-                    viewBox="0 0 16 16"
-                    className="w-[13px] h-[13px] sm:w-[14px] sm:h-[14px] ml-0.5 -mt-2 shrink-0"
-                    fill="none"
-                    aria-label="Registered"
-                  >
-                    <circle
-                      cx="8"
-                      cy="8"
-                      r="6.8"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                    />
-                    <path
-                      d="M6 4.5H9.2C10.2 4.5 11 5.2 11 6.1C11 6.9 10.4 7.5 9.7 7.7L11.2 11.5H9.7L8.4 8H7.3V11.5H6V4.5ZM7.3 6.9H9C9.5 6.9 9.8 6.6 9.8 6.2C9.8 5.8 9.5 5.6 9 5.6H7.3V6.9Z"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </div>
+              <div className="p-4 border-b border-white/10 flex items-center justify-between">
+                <Link
+                  href="/"
+                  onClick={(): void => {
+                    setMobileOpen(false);
+                    triggerPreloader();
+                  }}
+                >
+                  <BrandLogo
+                    variant="yellow"
+                    className="h-9 w-auto"
+                    sizes="118px"
+                  />
+                </Link>
                 <button
-                  onClick={() => setMobileOpen(false)}
-                  className="p-2 hover:bg-gray-100 rounded-lg"
+                  onClick={(): void => setMobileOpen(false)}
+                  className="p-2 text-white/80 hover:text-[#FFBE00] hover:bg-white/10 rounded-lg transition-colors"
                 >
                   <X size={20} />
                 </button>
@@ -389,10 +369,10 @@ export default function Navbar(): React.JSX.Element {
                       <Link
                         href={link.href}
                         onClick={(): void => setMobileOpen(false)}
-                        className={`block px-4 py-3 rounded-xl text-base font-bold transition-colors ${
+                        className={`block px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                           pathname === link.href
-                            ? "bg-[#1E293B] text-white"
-                            : "text-gray-700 hover:bg-gray-100"
+                            ? "bg-[#FFBE00] text-[#0B0F19] font-bold"
+                            : "text-white/70 hover:text-[#FFBE00] hover:bg-white/5"
                         }`}
                       >
                         {link.name}
@@ -406,11 +386,11 @@ export default function Navbar(): React.JSX.Element {
                                 href={item.href}
                                 rel="nofollow"
                                 onClick={(): void => setMobileOpen(false)}
-                                className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs text-gray-500 hover:text-[#1E293B] hover:bg-gray-50 transition-colors"
+                                className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs text-white/60 hover:text-[#FFBE00] hover:bg-white/5 transition-colors"
                               >
                                 <item.icon
                                   size={13}
-                                  className="text-gray-400 shrink-0"
+                                  className="text-[#FFBE00]/60 shrink-0"
                                 />
                                 <span>{item.name}</span>
                               </Link>
@@ -422,10 +402,10 @@ export default function Navbar(): React.JSX.Element {
                   )
                 )}
               </nav>
-              <div className="p-4 pb-24 border-t border-gray-100 flex flex-col gap-3">
+              <div className="p-4 pb-24 border-t border-white/10 flex flex-col gap-3">
                 <a
                   href="tel:+916351879842"
-                  className="flex items-center justify-center gap-2 bg-[#1E293B] text-white py-3 rounded-xl font-semibold text-sm"
+                  className="flex items-center justify-center gap-2 bg-white/10 text-white hover:bg-[#FFBE00] hover:text-[#0B0F19] py-3 rounded-xl font-semibold text-sm transition-colors"
                 >
                   <Phone className="w-4 h-4 shrink-0" />
                   <span>Call +91-63518 79842</span>

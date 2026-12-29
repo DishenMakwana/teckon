@@ -1,0 +1,222 @@
+<svg id="teckon-dig-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 538" width="1170" height="538" role="img" aria-label="TECKON® Digging-In Loading Animation (dark)">
+  <style>
+    #teckon-dig-dark .logo-stage path {
+      fill: #FFBE00;
+      fill-opacity: 0;
+      stroke: #FFBE00;
+      stroke-width: 2.4;
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      stroke-linejoin: round;
+    }
+    #teckon-dig-dark .char, #teckon-dig-dark .arm-boom, #teckon-dig-dark .arm-stick, #teckon-dig-dark .arm-bucket,
+    #teckon-dig-dark .mark-r, #teckon-dig-dark .pivot-dot, #teckon-dig-dark .lock-pulse, #teckon-dig-dark .dig-chip,
+    #teckon-dig-dark .dust-puff { transform-box: view-box; }
+
+    #teckon-dig-dark .c5 {
+      transform-origin: 682px 260px;
+      animation: oRecoil-dark 0.53s cubic-bezier(0.22, 1, 0.36, 1) 1.53s forwards;
+    }
+    #teckon-dig-dark .arm-boom {
+      transform-origin: 918px 282px;
+      opacity: 0;
+      animation:
+        fadeOn-dark 0.09s linear 0.68s forwards,
+        boomDig-dark 1.40s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+    }
+    #teckon-dig-dark .arm-stick {
+      transform-origin: 732px 32px;
+      animation: stickDig-dark 1.40s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+    }
+    #teckon-dig-dark .arm-bucket {
+      transform-origin: 670px 160px;
+      animation: bucketDig-dark 1.40s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+    }
+
+    #teckon-dig-dark .mark-r     { transform-origin: 994px 54px; }
+    #teckon-dig-dark .pivot-dot  { opacity: 0; fill: #0B0F19; stroke: #FFBE00; stroke-width: 2.5; animation: pinFlash-dark 1.43s ease-out 0.71s forwards; }
+    #teckon-dig-dark .lock-pulse { transform-origin: 674px 220px; stroke: #FFBE00; opacity: 0; animation: pulseRing-dark 0.71s ease-out 1.53s forwards; }
+    #teckon-dig-dark .dust-puff  { opacity: 0; fill: #FFBE00; }
+    #teckon-dig-dark .dust-l     { transform-origin: 650px 228px; animation: dustL-dark 0.78s ease-out 1.55s forwards; }
+    #teckon-dig-dark .dust-r     { transform-origin: 698px 228px; animation: dustR-dark 0.78s ease-out 1.57s forwards; }
+    #teckon-dig-dark .dig-chip   { opacity: 0; }
+    
+    #teckon-dig-dark .chip1 {
+      transform-origin: 672px 221px;
+      animation: chip1-dark 0.68s cubic-bezier(0.16, 1, 0.3, 1) 1.55s forwards;
+    }
+    @keyframes chip1-dark {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      18%  { opacity: 1; transform: translate(-30px, -48px) rotate(-80deg) scale(1.1); }
+      72%  { opacity: 0.9; transform: translate(-42px, -52px) rotate(-160deg) scale(0.95); }
+      100% { opacity: 0; transform: translate(-47px, 5px) rotate(-200deg) scale(0.3); }
+    }
+    #teckon-dig-dark .chip2 {
+      transform-origin: 672px 221px;
+      animation: chip2-dark 0.71s cubic-bezier(0.16, 1, 0.3, 1) 1.57s forwards;
+    }
+    @keyframes chip2-dark {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      18%  { opacity: 1; transform: translate(35px, -44px) rotate(92deg) scale(1.1); }
+      72%  { opacity: 0.9; transform: translate(48px, -48px) rotate(185deg) scale(0.95); }
+      100% { opacity: 0; transform: translate(54px, 6px) rotate(231deg) scale(0.3); }
+    }
+    #teckon-dig-dark .chip3 {
+      transform-origin: 672px 221px;
+      animation: chip3-dark 0.74s cubic-bezier(0.16, 1, 0.3, 1) 1.58s forwards;
+    }
+    @keyframes chip3-dark {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      18%  { opacity: 1; transform: translate(-19px, -63px) rotate(-105deg) scale(1.1); }
+      72%  { opacity: 0.9; transform: translate(-26px, -68px) rotate(-210deg) scale(0.95); }
+      100% { opacity: 0; transform: translate(-29px, 1px) rotate(-262deg) scale(0.3); }
+    }
+    #teckon-dig-dark .chip4 {
+      transform-origin: 672px 221px;
+      animation: chip4-dark 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1.55s forwards;
+    }
+    @keyframes chip4-dark {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      18%  { opacity: 1; transform: translate(17px, -59px) rotate(70deg) scale(1.1); }
+      72%  { opacity: 0.9; transform: translate(24px, -64px) rotate(140deg) scale(0.95); }
+      100% { opacity: 0; transform: translate(27px, 2px) rotate(175deg) scale(0.3); }
+    }
+    #teckon-dig-dark .chip5 {
+      transform-origin: 672px 221px;
+      animation: chip5-dark 0.62s cubic-bezier(0.16, 1, 0.3, 1) 1.60s forwards;
+    }
+    @keyframes chip5-dark {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      18%  { opacity: 1; transform: translate(-43px, -22px) rotate(-60deg) scale(1.1); }
+      72%  { opacity: 0.9; transform: translate(-60px, -24px) rotate(-120deg) scale(0.95); }
+      100% { opacity: 0; transform: translate(-67px, 12px) rotate(-150deg) scale(0.3); }
+    }
+    #teckon-dig-dark .chip6 {
+      transform-origin: 672px 221px;
+      animation: chip6-dark 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1.58s forwards;
+    }
+    @keyframes chip6-dark {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      18%  { opacity: 1; transform: translate(45px, -20px) rotate(80deg) scale(1.1); }
+      72%  { opacity: 0.9; transform: translate(62px, -22px) rotate(160deg) scale(0.95); }
+      100% { opacity: 0; transform: translate(69px, 12px) rotate(200deg) scale(0.3); }
+    }
+    #teckon-dig-dark .chip7 {
+      transform-origin: 672px 221px;
+      animation: chip7-dark 0.71s cubic-bezier(0.16, 1, 0.3, 1) 1.61s forwards;
+    }
+    @keyframes chip7-dark {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      18%  { opacity: 1; transform: translate(-7px, -72px) rotate(110deg) scale(1.1); }
+      72%  { opacity: 0.9; transform: translate(-10px, -78px) rotate(220deg) scale(0.95); }
+      100% { opacity: 0; transform: translate(-11px, -2px) rotate(275deg) scale(0.3); }
+    }
+    #teckon-dig-dark .chip8 {
+      transform-origin: 672px 221px;
+      animation: chip8-dark 0.59s cubic-bezier(0.16, 1, 0.3, 1) 1.60s forwards;
+    }
+    @keyframes chip8-dark {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      18%  { opacity: 1; transform: translate(24px, -33px) rotate(-68deg) scale(1.1); }
+      72%  { opacity: 0.9; transform: translate(34px, -36px) rotate(-135deg) scale(0.95); }
+      100% { opacity: 0; transform: translate(38px, 9px) rotate(-169deg) scale(0.3); }
+    }
+
+    #teckon-dig-dark .c1 path { animation: bpDraw-dark 0.62s ease-out 0.00s forwards, bpFill-dark 0.37s ease-out 0.37s forwards; }
+    #teckon-dig-dark .c2 path { animation: bpDraw-dark 0.62s ease-out 0.09s forwards, bpFill-dark 0.37s ease-out 0.46s forwards; }
+    #teckon-dig-dark .c3 path { animation: bpDraw-dark 0.62s ease-out 0.19s forwards, bpFill-dark 0.37s ease-out 0.56s forwards; }
+    #teckon-dig-dark .c4 path { animation: bpDraw-dark 0.62s ease-out 0.28s forwards, bpFill-dark 0.37s ease-out 0.65s forwards; }
+    #teckon-dig-dark .c5 path { animation: bpDraw-dark 0.62s ease-out 0.37s forwards, bpFill-dark 0.37s ease-out 0.74s forwards; }
+    #teckon-dig-dark .c6 path { animation: bpDraw-dark 0.62s ease-out 0.46s forwards, bpFill-dark 0.37s ease-out 0.84s forwards; }
+    #teckon-dig-dark .arm-boom > path   { animation: bpDraw-dark 0.53s ease-out 0.68s forwards, bpFill-dark 0.34s ease-out 1.12s forwards; }
+    #teckon-dig-dark .arm-stick > path  { animation: bpDraw-dark 0.50s ease-out 0.90s forwards, bpFill-dark 0.31s ease-out 1.24s forwards; }
+    #teckon-dig-dark .arm-bucket > path { animation: bpDraw-dark 0.43s ease-out 1.05s forwards, bpFill-dark 0.31s ease-out 1.33s forwards; }
+    #teckon-dig-dark .mark-r path       { animation: bpDraw-dark 0.37s ease-out 1.83s forwards, bpFill-dark 0.28s ease-out 1.98s forwards; }
+
+    #teckon-dig-dark .sub-txt { fill: rgba(255,255,255,0.86); font-family: Helvetica, Arial, sans-serif; font-size: 27px; font-weight: 800; letter-spacing: 6.2px; opacity: 0; animation: subFade-dark 0.46s ease-out 1.74s forwards; }
+    #teckon-dig-dark .bar-fill { fill: #FFBE00; transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: fillBar-dark 2.23s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+
+    @keyframes fadeOn-dark { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes bpDraw-dark { to { stroke-dashoffset: 0; } }
+    @keyframes bpFill-dark { from { fill-opacity: 0; } to { fill-opacity: 1; stroke-opacity: 0; } }
+    @keyframes pinFlash-dark { 0% { opacity: 0; } 20% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes subFade-dark { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes fillBar-dark { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    @keyframes boomDig-dark {
+      0%   { transform: rotate(46deg); }
+      40%  { transform: rotate(-9deg); }
+      62%  { transform: rotate(3.2deg); }
+      78%  { transform: rotate(-2.2deg); }
+      90%  { transform: rotate(0.8deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes stickDig-dark {
+      0%   { transform: rotate(-54deg); }
+      40%  { transform: rotate(-22deg); }
+      62%  { transform: rotate(7deg); }
+      78%  { transform: rotate(-5deg); }
+      90%  { transform: rotate(1.5deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes bucketDig-dark {
+      0%   { transform: rotate(-36deg); }
+      40%  { transform: rotate(-34deg); }
+      62%  { transform: rotate(-16deg); }
+      78%  { transform: rotate(16deg); }
+      90%  { transform: rotate(-2deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes oRecoil-dark {
+      0%   { transform: translateY(0) scaleY(1); }
+      26%  { transform: translateY(4px) scaleY(0.965); }
+      58%  { transform: translateY(-1.5px) scaleY(1.012); }
+      100% { transform: translateY(0) scaleY(1); }
+    }
+    @keyframes pulseRing-dark {
+      0%   { opacity: 0.92; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(3.5); }
+    }
+    @keyframes dustL-dark {
+      0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+      25%  { opacity: 0.34; transform: translate(-22px, -12px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-48px, -28px) scale(1.9); }
+    }
+    @keyframes dustR-dark {
+      0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+      25%  { opacity: 0.34; transform: translate(22px, -12px) scale(1.1); }
+      100% { opacity: 0; transform: translate(48px, -28px) scale(1.9); }
+    }
+  </style>
+  <rect width="1170" height="538" fill="#0B0F19"/>
+  <g class="logo-stage" transform="translate(60,64)">
+    <g class="char c1"><path fill-rule="evenodd" d="M13,121H134V160H106V304H66V160H13Z"/></g>
+    <g class="char c2"><path fill-rule="evenodd" d="M132,121H268V160H171V193H271V232H171V264H288V304H132Z"/></g>
+    <g class="char c3"><path fill-rule="evenodd" d="M445,121V161H350C338,161 331,169 331,182V258C331,262 334,264 338,264H445V304H286V264H291V174C291,141 309,121 344,121Z"/></g>
+    <g class="char c4"><path fill-rule="evenodd" d="M466,122H506V174L553,122L575,166L538,215L582,273L553,305L506,253V305H466Z"/></g>
+    <g class="char c5"><path fill-rule="evenodd" d="M659,133C614,139 586,174 586,218.5C586,271 626,305 682.5,305C739,305 779,271 779,218.5C779,172 752,140 714,133L695,173C721,177 738,195 738,218C738,244 716,263 682.5,263C649,263 627,244 627,218C627,199 634,187 644,181V155Z"/></g>
+    <g class="char c6"><path fill-rule="evenodd" d="M799,161L814,176L837,206V304H799ZM919,135H958V285A19.5,20 0 0 1 919,285Z"/></g>
+    <g class="fx-layer">
+      <circle class="lock-pulse" cx="674" cy="220" r="18" fill="none" stroke-width="5"/>
+      <circle class="dust-puff dust-l" cx="650" cy="228" r="14"/>
+      <circle class="dust-puff dust-r" cx="698" cy="228" r="14"/>
+      <rect class="dig-chip chip1" x="668" y="218" width="9" height="6" rx="1" fill="#FFBE00"/><rect class="dig-chip chip2" x="668" y="218" width="9" height="6" rx="1" fill="#FFFFFF"/><polygon class="dig-chip chip3" points="672,212 680,225 664,225" fill="#FFFFFF"/><rect class="dig-chip chip4" x="668" y="218" width="9" height="6" rx="1" fill="#FFBE00"/><rect class="dig-chip chip5" x="668" y="218" width="9" height="6" rx="1" fill="#FFBE00"/><polygon class="dig-chip chip6" points="672,212 680,225 664,225" fill="#FFBE00"/><rect class="dig-chip chip7" x="668" y="218" width="9" height="6" rx="1" fill="#FFFFFF"/><rect class="dig-chip chip8" x="668" y="218" width="9" height="6" rx="1" fill="#FFBE00"/>
+    </g>
+    <g class="arm-boom">
+      <path fill-rule="evenodd" d="M728,17L722,24L724,63L819,169L917,298L917,229L840,142L831,127L818,117L776,60L757,40L743,17ZM744,30L766,58L784,90L764,73L757,57L739,48Z"/>
+      <circle class="pivot-dot" cx="918" cy="282" r="7"/>
+      <g class="arm-stick">
+        <path fill-rule="evenodd" d="M726,18.5L721,18.5L698,65L698,72L672,118L670,129L658,152L652,157L668,157L660,155L694,98L675,156.5L695,156.5L733,78L736,78L721,60L721,24Z"/>
+        <circle class="pivot-dot" cx="732" cy="32" r="7"/>
+        <g class="arm-bucket">
+          <path fill-rule="evenodd" d="M651,158L651,194L645,210L645,218L650,225L668,237.5L679,237.5L721,222L717,218L703,214L694,183L686,174L694,158ZM663,162.5L670,167L670,170L666,176L657.5,179L657.5,162.5Z"/>
+          <circle class="pivot-dot" cx="670" cy="160" r="5.5"/>
+        </g>
+      </g>
+    </g>
+    <g class="mark-r"><path fill-rule="evenodd" d="M994,12.5A42,42 0 1 0 994,96.5A42,42 0 1 0 994,12.5ZM994,20A34.5,34.5 0 1 1 994,89A34.5,34.5 0 1 1 994,20ZM983,41.5H996C1002,41.5 1005.5,45 1005.5,50.5C1005.5,54.8 1003,57.7 998.8,58.8L1006,69.5H999.8L993.2,59.5H988.5V69.5H983ZM988.5,46.5V54.5H995.5C998.4,54.5 1000,53 1000,50.5C1000,48 998.4,46.5 995.5,46.5Z"/></g>
+  </g>
+  <text class="sub-txt" x="585.0" y="436" text-anchor="middle">QUALITY SPARES • SHREEJI HYDRAULICS</text>
+  <rect x="325.0" y="460" width="520" height="4.5" rx="2.25" fill="rgba(255,255,255,0.12)"/>
+  <rect class="bar-fill" x="325.0" y="460" width="520" height="4.5" rx="2.25"/>
+</svg>
