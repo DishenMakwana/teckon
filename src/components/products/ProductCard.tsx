@@ -1,13 +1,13 @@
 "use client";
 
 import { ViewTransition } from "react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { Settings } from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
 import { ProductCardProps } from "@/types/product-components";
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, scale: 0.9, y: 20 },
   visible: {
     opacity: 1,
@@ -38,7 +38,7 @@ const cardVariants = {
   },
 };
 
-const buttonVariants = {
+const buttonVariants: Variants = {
   initial: { height: 0, opacity: 0, marginTop: 0, y: 10 },
   hover: {
     height: 44, // exact height in pixels
@@ -71,7 +71,7 @@ export default function ProductCard({
       <Link
         href={`/products/${product.slug}`}
         className="flex flex-col flex-1 w-full relative"
-        onClick={() => setClickedSlug(product.slug)}
+        onClick={(): void => setClickedSlug(product.slug)}
       >
         {/* Image container with hover specs fader */}
         <div
@@ -104,7 +104,6 @@ export default function ProductCard({
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="object-contain p-4 group-hover:scale-105 transition-transform duration-500 z-0"
-                loading="eager"
               />
               <span
                 className={`absolute bottom-3 right-3 bg-teckon-dark-blue/80
@@ -128,19 +127,21 @@ export default function ProductCard({
             <div className="space-y-2 text-xs text-white">
               {Object.entries(product.specs || {})
                 .slice(0, 3)
-                .map(([key, val]) => (
-                  <div
-                    key={key}
-                    className="flex justify-between items-center text-[11px]"
-                  >
-                    <span className="text-white/60 font-semibold truncate pr-2">
-                      {key.replace(" (CC)", "")}
-                    </span>
-                    <span className="font-bold text-white truncate max-w-[120px] bg-white/5 px-2 py-0.5 rounded border border-white/5">
-                      {val}
-                    </span>
-                  </div>
-                ))}
+                .map(
+                  ([key, val]: [string, string]): React.JSX.Element => (
+                    <div
+                      key={key}
+                      className="flex justify-between items-center text-[11px]"
+                    >
+                      <span className="text-white/60 font-semibold truncate pr-2">
+                        {key.replace(" (CC)", "")}
+                      </span>
+                      <span className="font-bold text-white truncate max-w-[120px] bg-white/5 px-2 py-0.5 rounded border border-white/5">
+                        {val}
+                      </span>
+                    </div>
+                  )
+                )}
             </div>
             <div className="mt-4 text-[9px] text-[#FFBE00] font-mono text-right flex items-center justify-end gap-1 font-bold">
               View details <span>→</span>

@@ -5,7 +5,7 @@ import { getProducts } from "@/lib/db";
 import { Product } from "@/types/product";
 import { COMPANY } from "@/lib/data";
 
-export const unstable_instant: boolean = false;
+export const unstable_instant = false;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/products" },

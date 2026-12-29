@@ -11,6 +11,7 @@ export default function SafeImage({
   className = "",
   style,
   loading,
+  preload,
   priority,
   ...props
 }: SafeImageProps): React.JSX.Element {
@@ -28,9 +29,9 @@ export default function SafeImage({
     );
   }
 
-  // If priority is true, Next.js handles loading. Otherwise default to lazy.
+  // If preload or priority is true, Next.js handles loading. Otherwise default to lazy.
   const imageLoading: SafeImageProps["loading"] =
-    loading || (priority ? undefined : "lazy");
+    loading || (preload || priority ? undefined : "lazy");
 
   return (
     <Image
@@ -39,6 +40,7 @@ export default function SafeImage({
       className={className}
       style={style}
       loading={imageLoading}
+      preload={preload}
       priority={priority}
       onError={(): void => setError(true)}
       {...props}

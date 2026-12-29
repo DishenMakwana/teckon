@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Truck, Send, Info, Briefcase } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ProductB2BPanelProps } from "@/types/product-components";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
 
 export default function ProductB2BPanel({
   product,
@@ -38,7 +38,7 @@ export default function ProductB2BPanel({
 
     setRfqSubmitted(true);
     setAttemptedSubmit(false);
-    setTimeout(() => {
+    setTimeout((): void => {
       setRfqSubmitted(false);
       setFullName("");
       setContactInfo("");
@@ -132,7 +132,9 @@ export default function ProductB2BPanel({
                       placeholder="Full Name"
                       required
                       value={fullName}
-                      onChange={(e) => {
+                      onChange={(
+                        e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
+                      ): void => {
                         setFullName(e.target.value);
                         if (attemptedSubmit) setValidationError(null);
                       }}
@@ -153,7 +155,9 @@ export default function ProductB2BPanel({
                       placeholder="Phone or Email"
                       required
                       value={contactInfo}
-                      onChange={(e) => {
+                      onChange={(
+                        e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
+                      ): void => {
                         setContactInfo(e.target.value);
                         if (attemptedSubmit) setValidationError(null);
                       }}
@@ -178,7 +182,11 @@ export default function ProductB2BPanel({
                     <div className="flex items-center bg-white/5 border border-white/10 rounded-xl shrink-0">
                       <button
                         type="button"
-                        onClick={() => setQty((prev) => Math.max(5, prev - 1))}
+                        onClick={(): void =>
+                          setQty((prev: number): number =>
+                            Math.max(5, prev - 1)
+                          )
+                        }
                         className="px-3 py-2 text-white hover:text-[#FFBE00] text-xs font-black disabled:opacity-30 disabled:cursor-not-allowed"
                         disabled={qty <= 5}
                       >
@@ -189,7 +197,9 @@ export default function ProductB2BPanel({
                       </span>
                       <button
                         type="button"
-                        onClick={() => setQty((prev) => prev + 1)}
+                        onClick={(): void =>
+                          setQty((prev: number): number => prev + 1)
+                        }
                         className="px-3 py-2 text-white hover:text-[#FFBE00] text-xs font-black"
                       >
                         +

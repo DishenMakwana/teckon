@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ZoomIn, ZoomOut, RotateCcw, Maximize2 } from "lucide-react";
+import Image from "next/image";
 import SafeImage from "@/components/ui/SafeImage";
 import { ProductImageViewerProps } from "@/types/product-components";
 
@@ -22,7 +23,7 @@ export default function ProductImageViewer({
   };
 
   // Handle escape key to close modal
-  useEffect(() => {
+  useEffect((): (() => void) => {
     function handleKeyDown(e: KeyboardEvent): void {
       if (e.key === "Escape") {
         closeViewer();
@@ -32,32 +33,32 @@ export default function ProductImageViewer({
       window.addEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "hidden";
     }
-    return () => {
+    return (): void => {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "unset";
     };
   }, [isOpen]);
 
-  const handleZoomIn = () => {
-    setScale((prev) => Math.min(prev + 0.5, 4));
+  const handleZoomIn = (): void => {
+    setScale((prev: number): number => Math.min(prev + 0.5, 4));
   };
 
-  const handleZoomOut = () => {
-    setScale((prev) => {
+  const handleZoomOut = (): void => {
+    setScale((prev: number): number => {
       const next = Math.max(prev - 0.5, 1);
       if (next === 1) {
-        setDragKey((prevKey) => prevKey + 1); // Reset position
+        setDragKey((prevKey: number): number => prevKey + 1); // Reset position
       }
       return next;
     });
   };
 
-  const handleReset = () => {
+  const handleReset = (): void => {
     setScale(1);
-    setDragKey((prev) => prev + 1);
+    setDragKey((prev: number): number => prev + 1);
   };
 
-  const handleDoubleClick = () => {
+  const handleDoubleClick = (): void => {
     if (scale > 1) {
       handleReset();
     } else {
@@ -69,7 +70,7 @@ export default function ProductImageViewer({
     <>
       {/* Main Trigger Image View */}
       <div
-        onClick={() => setIsOpen(true)}
+        onClick={(): void => setIsOpen(true)}
         className="relative h-80 rounded-2xl overflow-hidden border border-gray-200/50 shadow-md cursor-zoom-in group"
         style={{ backgroundColor }}
       >
@@ -142,11 +143,13 @@ export default function ProductImageViewer({
                     : "cursor-zoom-in"
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={src}
                   alt={alt}
-                  className="max-w-[90vw] max-h-[75vh] object-contain rounded-lg select-none pointer-events-none"
+                  width={1600}
+                  height={1200}
+                  sizes="90vw"
+                  className="w-auto h-auto max-w-[90vw] max-h-[75vh] object-contain rounded-lg select-none pointer-events-none"
                 />
               </motion.div>
             </div>
