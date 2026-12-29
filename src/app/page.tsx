@@ -1,39 +1,61 @@
+import HoverCard from "@/components/ui/HoverCard";
 import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { HardHat, Layers, Route, Phone } from "lucide-react";
 import { Industry } from "@/types/industry";
+import type { Product } from "@/types/product";
+import type { BlogPost, BlogPostSummary } from "@/types/blog";
 import { getHomePageData } from "@/lib/db";
 
 import HeroSection from "@/components/home/HeroSection";
 import StatsStrip from "@/components/home/StatsStrip";
 import DiagnosticsBenchLoader from "@/components/home/DiagnosticsBenchLoader";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
 
 const ProductsCarousel = dynamic(
-  () => import("@/components/home/ProductsCarousel"),
+  (): Promise<typeof import("@/components/home/ProductsCarousel")> =>
+    import("@/components/home/ProductsCarousel"),
   { ssr: true }
 );
-const AboutSection = dynamic(() => import("@/components/home/AboutSection"), {
-  ssr: true,
-});
-const WhyChooseUs = dynamic(() => import("@/components/home/WhyChooseUs"), {
-  ssr: true,
-});
+const AboutSection = dynamic(
+  (): Promise<typeof import("@/components/home/AboutSection")> =>
+    import("@/components/home/AboutSection"),
+  {
+    ssr: true,
+  }
+);
+const WhyChooseUs = dynamic(
+  (): Promise<typeof import("@/components/home/WhyChooseUs")> =>
+    import("@/components/home/WhyChooseUs"),
+  {
+    ssr: true,
+  }
+);
 const PartnersMarquee = dynamic(
-  () => import("@/components/home/PartnersMarquee"),
+  (): Promise<typeof import("@/components/home/PartnersMarquee")> =>
+    import("@/components/home/PartnersMarquee"),
   { ssr: true }
 );
 const GlobalPresence = dynamic(
-  () => import("@/components/home/GlobalPresence"),
+  (): Promise<typeof import("@/components/home/GlobalPresence")> =>
+    import("@/components/home/GlobalPresence"),
   { ssr: true }
 );
-const Testimonials = dynamic(() => import("@/components/home/Testimonials"), {
-  ssr: true,
-});
-const BlogSection = dynamic(() => import("@/components/home/BlogSection"), {
-  ssr: true,
-});
+const Testimonials = dynamic(
+  (): Promise<typeof import("@/components/home/Testimonials")> =>
+    import("@/components/home/Testimonials"),
+  {
+    ssr: true,
+  }
+);
+const BlogSection = dynamic(
+  (): Promise<typeof import("@/components/home/BlogSection")> =>
+    import("@/components/home/BlogSection"),
+  {
+    ssr: true,
+  }
+);
 
 const industries: Industry[] = [
   {
@@ -56,8 +78,32 @@ const industries: Industry[] = [
   },
 ];
 
+const FEATURED_CATEGORIES: string[] = [
+  "jcb",
+  "hitachi",
+  "terex",
+  "cat",
+  "breakers",
+  "l770",
+  "excavator",
+  "filters",
+  "general",
+];
+
 export default async function HomePage(): Promise<React.JSX.Element> {
-  await getHomePageData();
+  const { products, blogs }: { products: Product[]; blogs: BlogPost[] } =
+    await getHomePageData();
+
+  const featuredProducts: Product[] = FEATURED_CATEGORIES.map(
+    (cat: string): Product | undefined =>
+      products.find((p: Product): boolean => p.category === cat)
+  ).filter((p: Product | undefined): p is Product => p !== undefined);
+
+  const latestBlogs: BlogPostSummary[] = blogs
+    .slice(0, 3)
+    .map(
+      ({ content: _content, ...summary }: BlogPost): BlogPostSummary => summary
+    );
 
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -83,7 +129,7 @@ export default async function HomePage(): Promise<React.JSX.Element> {
           </div>
         }
       >
-        <ProductsCarousel />
+        <ProductsCarousel products={featuredProducts} />
       </Suspense>
       <AboutSection />
       <WhyChooseUs />
@@ -119,12 +165,12 @@ export default async function HomePage(): Promise<React.JSX.Element> {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {industries.map((ind) => {
+            {industries.map((ind: Industry): React.JSX.Element => {
               const Icon = ind.icon;
               return (
-                <div
+                <HoverCard
                   key={ind.title}
-                  className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#FFBE00]/30 transition-all duration-300 group flex flex-col justify-between"
+                  className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-[#FFBE00]/30 transition-[box-shadow,background-color,border-color] duration-300 group flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-5 group-hover:bg-[#FFBE00]/10 group-hover:border-[#FFBE00]/20 transition-all duration-300">
@@ -137,7 +183,7 @@ export default async function HomePage(): Promise<React.JSX.Element> {
                       {ind.description}
                     </p>
                   </div>
-                </div>
+                </HoverCard>
               );
             })}
           </div>
@@ -155,7 +201,7 @@ export default async function HomePage(): Promise<React.JSX.Element> {
       >
         <Testimonials />
       </Suspense>
-      <BlogSection />
+      <BlogSection posts={latestBlogs} />
 
       {/* CTA Banner */}
       <section id="cta" className="bg-[#FFBE00] py-16">

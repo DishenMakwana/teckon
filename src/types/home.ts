@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import type { Product } from "@/types/product";
+import type { BlogPostSummary } from "@/types/blog";
 
 /** A feature badge item in the About section. */
 export interface Feature {
@@ -81,4 +83,20 @@ export interface CylinderDims {
   pistonX: number;
   rodTipX: number;
   pistonRange: number;
+}
+
+export interface MapLocation {
+  id: string;
+  state: string;
+  note: string;
+}
+
+/** Props for the ProductsCarousel home section. */
+export interface ProductsCarouselProps {
+  products: Product[];
+}
+
+/** Props for the BlogSection home section. */
+export interface BlogSectionProps {
+  posts: BlogPostSummary[];
 }
