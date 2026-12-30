@@ -145,7 +145,7 @@ export default function Navbar(): React.JSX.Element {
           <Link
             href="/"
             onClick={triggerPreloader}
-            className="flex items-end group shrink-0"
+            className="flex items-end group shrink-0 sm:-translate-y-[6px]"
           >
             <BrandLogo
               variant="yellow"
