@@ -15,14 +15,19 @@ import {
 } from "lucide-react";
 import BreadcrumbBar from "@/components/ui/BreadcrumbBar";
 import { sendInquiryAction } from "@/app/actions/contact";
-import { FormData, BusinessHourDay } from "@/types/contact";
-import { COMPANY } from "@/lib/data";
+import type {
+  FormData,
+  BusinessHourDay,
+  ContactLink,
+  CountryCallingCodeInfo,
+} from "@/types/contact";
+import { COMPANY } from "@/lib/company";
 import {
   getFormattedCountryList,
   getMaxPhoneLengthForCountry,
   validatePhoneInput,
 } from "@/utils/countryCodes";
-import { Country } from "react-phone-number-input";
+import type { Country } from "react-phone-number-input";
 
 const { popularCountries, allCountries } = getFormattedCountryList();
 
@@ -37,7 +42,7 @@ const DAYS_OF_WEEK: BusinessHourDay[] = [
 ];
 
 const getISTTime = (): Date => {
-  const now = new Date();
+  const now: Date = new Date();
   const utc = now.getTime() + now.getTimezoneOffset() * 60000;
   return new Date(utc + 5.5 * 3600000);
 };
@@ -74,14 +79,14 @@ export default function ContactClient(): React.JSX.Element {
 
   const [selectedIso, setSelectedIso] = useState<Country>("IN");
 
-  useEffect(() => {
-    const initTimer = setTimeout(() => {
+  useEffect((): (() => void) => {
+    const initTimer = setTimeout((): void => {
       setCurrentTime(getISTTime());
     }, 0);
-    const timer = setInterval(() => {
+    const timer = setInterval((): void => {
       setCurrentTime(getISTTime());
     }, 30000);
-    return () => {
+    return (): void => {
       clearTimeout(initTimer);
       clearInterval(timer);
     };
@@ -111,12 +116,12 @@ export default function ContactClient(): React.JSX.Element {
     },
   });
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = async (data: FormData): Promise<void> => {
     setSubmitted(false);
     setSubmitError(null);
     try {
       // Combine country code and phone number for email delivery
-      const combinedData = {
+      const combinedData: FormData = {
         ...data,
         phone: `${data.countryCode} ${data.phone}`,
       };
@@ -134,7 +139,7 @@ export default function ContactClient(): React.JSX.Element {
           subject: "",
           message: "",
         });
-        setTimeout(() => setSubmitted(false), 5000);
+        setTimeout((): void => setSubmitted(false), 5000);
       } else {
         // Map technical/backend errors to user-friendly messages
         if (
@@ -174,7 +179,6 @@ export default function ContactClient(): React.JSX.Element {
             fill
             sizes="100vw"
             className="object-cover"
-            priority
           />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -224,7 +228,7 @@ export default function ContactClient(): React.JSX.Element {
                 content: "+91-94262 02945",
                 href: "https://wa.me/919426202945?text=Hello%20Shreeji%20Hydraulics,%20I%20want%20to%20inquire%20about%20hydraulic%20spares",
               },
-            ].map((card) => {
+            ].map((card: ContactLink): React.JSX.Element => {
               const Icon = card.icon;
               return (
                 <a
@@ -363,9 +367,16 @@ export default function ContactClient(): React.JSX.Element {
                   <div className="flex gap-2">
                     <select
                       value={selectedIso}
-                      onChange={(e) => {
+                      onChange={(
+                        e: React.ChangeEvent<
+                          HTMLSelectElement,
+                          HTMLSelectElement
+                        >
+                      ): void => {
                         const iso = e.target.value as Country;
-                        const matched = allCountries.find((c) => c.iso === iso);
+                        const matched = allCountries.find(
+                          (c: CountryCallingCodeInfo): boolean => c.iso === iso
+                        );
                         if (matched) {
                           setSelectedIso(matched.iso);
                           setValue("countryCode", matched.code);
@@ -383,29 +394,36 @@ export default function ContactClient(): React.JSX.Element {
                       className="w-32 sm:w-40 shrink-0 border border-gray-200 rounded-xl pl-3 pr-7 py-3 text-sm focus:outline-none focus:border-teckon-blue focus:ring-2 focus:ring-teckon-blue/10 transition-all bg-white font-medium custom-select-sm"
                     >
                       <optgroup label="Popular">
-                        {popularCountries.map((c) => (
-                          <option key={`popular-${c.iso}`} value={c.iso}>
-                            {c.name} ({c.code})
-                          </option>
-                        ))}
+                        {popularCountries.map(
+                          (c: CountryCallingCodeInfo): React.JSX.Element => (
+                            <option key={`popular-${c.iso}`} value={c.iso}>
+                              {c.name} ({c.code})
+                            </option>
+                          )
+                        )}
                       </optgroup>
                       <optgroup label="All Countries">
-                        {allCountries.map((c) => (
-                          <option key={`all-${c.iso}`} value={c.iso}>
-                            {c.name} ({c.code})
-                          </option>
-                        ))}
+                        {allCountries.map(
+                          (c: CountryCallingCodeInfo): React.JSX.Element => (
+                            <option key={`all-${c.iso}`} value={c.iso}>
+                              {c.name} ({c.code})
+                            </option>
+                          )
+                        )}
                       </optgroup>
                     </select>
                     <input
                       {...register("phone", {
                         required: "Please enter your phone number",
-                        validate: (val) => validatePhoneInput(val, selectedIso),
+                        validate: (val: string): string | true =>
+                          validatePhoneInput(val, selectedIso),
                       })}
                       type="tel"
                       id="phone"
                       maxLength={maxPhoneLen}
-                      onInput={(e) => {
+                      onInput={(
+                        e: React.InputEvent<HTMLInputElement>
+                      ): void => {
                         // Dynamically restrict input to selected country's max phone digits
                         e.currentTarget.value = e.currentTarget.value
                           .replace(/[^0-9]/g, "")
@@ -535,7 +553,7 @@ export default function ContactClient(): React.JSX.Element {
                   width="100%"
                   height="100%"
                   allowFullScreen
-                  loading="eager"
+                  loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Teckon® Shreeji Hydraulics Location — Gondal Road, Rajkot, Gujarat"
                   className="w-full h-full border-0"
@@ -580,39 +598,41 @@ export default function ContactClient(): React.JSX.Element {
                 </div>
 
                 <div className="flex flex-col gap-1.5 text-sm">
-                  {DAYS_OF_WEEK.map((day) => {
-                    const isToday = currentDayIndex === day.index;
-                    return (
-                      <div
-                        key={day.name}
-                        className={`flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
-                          isToday
-                            ? "bg-[#FFBE00]/10 border-l-4 border-[#FFBE00] font-semibold text-[#111111]"
-                            : "text-gray-500 hover:bg-gray-50"
-                        }`}
-                      >
-                        <span
-                          className={
-                            isToday ? "text-[#111111]" : "text-gray-600"
-                          }
+                  {DAYS_OF_WEEK.map(
+                    (day: BusinessHourDay): React.JSX.Element => {
+                      const isToday = currentDayIndex === day.index;
+                      return (
+                        <div
+                          key={day.name}
+                          className={`flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+                            isToday
+                              ? "bg-[#FFBE00]/10 border-l-4 border-[#FFBE00] font-semibold text-[#111111]"
+                              : "text-gray-500 hover:bg-gray-50"
+                          }`}
                         >
-                          {day.name}{" "}
-                          {isToday && (
-                            <span className="text-xs text-[#FFBE00] ml-1">
-                              (Today)
-                            </span>
-                          )}
-                        </span>
-                        <span
-                          className={
-                            isToday ? "text-[#111111]" : "text-gray-500"
-                          }
-                        >
-                          {day.hours}
-                        </span>
-                      </div>
-                    );
-                  })}
+                          <span
+                            className={
+                              isToday ? "text-[#111111]" : "text-gray-600"
+                            }
+                          >
+                            {day.name}{" "}
+                            {isToday && (
+                              <span className="text-xs text-[#FFBE00] ml-1">
+                                (Today)
+                              </span>
+                            )}
+                          </span>
+                          <span
+                            className={
+                              isToday ? "text-[#111111]" : "text-gray-500"
+                            }
+                          >
+                            {day.hours}
+                          </span>
+                        </div>
+                      );
+                    }
+                  )}
                 </div>
 
                 <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200/60 rounded-lg px-3 py-2">

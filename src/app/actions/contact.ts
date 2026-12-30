@@ -6,6 +6,7 @@ import {
   SendInquiryActionResponse,
   ContactInquiryData,
 } from "@/types/form-submission";
+import { COMPANY } from "@/lib/company";
 
 // ── Validation schema ───────────────────────────────────────────────────────
 const ContactSchema = z.object({
@@ -207,7 +208,7 @@ export async function sendInquiryAction(
         <div class="wrapper">
           <div class="container">
             <div class="header">
-              <div class="brand-title">TECKON</div>
+              <img src="${COMPANY.url}/brand/teckon-logo-dark-badge.png" alt="TECKON®" width="180" height="61" style="display:block;margin:0 auto 6px;height:48px;width:auto;color:#FFBE00;font-size:24px;font-weight:900;letter-spacing:1px;" />
               <div class="brand-subtitle">Shreeji Hydraulics</div>
               <div class="header-title">&#x2709;&#xFE0F; New Inquiry from Teckon Website</div>
             </div>
@@ -257,7 +258,7 @@ export async function sendInquiryAction(
 
             <div class="footer">
               <p class="footer-text">This inquiry was sent from the contact form on the Teckon website.</p>
-              <div class="footer-logo">TECKON&#x2122; SHREEJI HYDRAULICS</div>
+              <div class="footer-logo">TECKON&reg; SHREEJI HYDRAULICS</div>
             </div>
           </div>
         </div>

@@ -1,20 +1,15 @@
+import type { CountryCallingCodeInfo, CountryList } from "@/types/contact";
+import enLabels from "react-phone-number-input/locale/en";
 import {
   getCountries,
   getCountryCallingCode,
-  Country,
   isPossiblePhoneNumber,
   isValidPhoneNumber,
-} from "react-phone-number-input";
-import enLabels from "react-phone-number-input/locale/en";
-import { validatePhoneNumberLength, getExampleNumber } from "libphonenumber-js";
+  validatePhoneNumberLength,
+  getExampleNumber,
+  type CountryCode as Country,
+} from "libphonenumber-js/min";
 import mobileExamples from "libphonenumber-js/mobile/examples";
-
-export interface CountryCallingCodeInfo {
-  iso: Country;
-  name: string;
-  code: string;
-  label: string;
-}
 
 const POPULAR_ISO_CODES: Country[] = [
   "IN", // India
@@ -27,12 +22,12 @@ const POPULAR_ISO_CODES: Country[] = [
   "BD", // Bangladesh
 ];
 
-export const getFormattedCountryList = (): {
-  popularCountries: CountryCallingCodeInfo[];
-  allCountries: CountryCallingCodeInfo[];
-} => {
+export const getFormattedCountryList = (): CountryList => {
   const rawCountries = getCountries();
-  const countryMap = new Map<Country, CountryCallingCodeInfo>();
+  const countryMap: Map<Country, CountryCallingCodeInfo> = new Map<
+    Country,
+    CountryCallingCodeInfo
+  >();
 
   for (const iso of rawCountries) {
     const callingCode = `+${getCountryCallingCode(iso)}`;
@@ -46,12 +41,18 @@ export const getFormattedCountryList = (): {
   }
 
   const popularCountries: CountryCallingCodeInfo[] = POPULAR_ISO_CODES.map(
-    (iso) => countryMap.get(iso)
-  ).filter((item): item is CountryCallingCodeInfo => Boolean(item));
+    (iso: Country): CountryCallingCodeInfo | undefined => countryMap.get(iso)
+  ).filter(
+    (
+      item: CountryCallingCodeInfo | undefined
+    ): item is CountryCallingCodeInfo => Boolean(item)
+  );
 
   const allCountries: CountryCallingCodeInfo[] = Array.from(
     countryMap.values()
-  ).sort((a, b) => a.name.localeCompare(b.name, "en"));
+  ).sort((a: CountryCallingCodeInfo, b: CountryCallingCodeInfo): number =>
+    a.name.localeCompare(b.name, "en")
+  );
 
   return { popularCountries, allCountries };
 };
