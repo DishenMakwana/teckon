@@ -4,10 +4,10 @@ import { Suspense } from "react";
 import BreadcrumbBar from "@/components/ui/BreadcrumbBar";
 import BlogList from "@/components/blog/BlogList";
 import { getBlogPosts } from "@/lib/db";
-import { BlogPost } from "@/types/blog";
-import { COMPANY } from "@/lib/data";
+import { BlogPost, type BlogPostSummary } from "@/types/blog";
+import { COMPANY } from "@/lib/company";
 
-export const unstable_instant: boolean = false;
+export const unstable_instant = false;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
@@ -30,6 +30,9 @@ export const metadata: Metadata = {
 
 export default async function BlogPage(): Promise<React.JSX.Element> {
   const blogPosts: BlogPost[] = await getBlogPosts();
+  const blogSummaries: BlogPostSummary[] = blogPosts.map(
+    ({ content: _content, ...summary }: BlogPost): BlogPostSummary => summary
+  );
 
   const blogListSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -67,8 +70,6 @@ export default async function BlogPage(): Promise<React.JSX.Element> {
             fill
             sizes="100vw"
             className="object-cover"
-            priority
-            loading="eager"
           />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -92,7 +93,7 @@ export default async function BlogPage(): Promise<React.JSX.Element> {
               </div>
             }
           >
-            <BlogList posts={blogPosts} />
+            <BlogList posts={blogSummaries} />
           </Suspense>
         </div>
       </section>

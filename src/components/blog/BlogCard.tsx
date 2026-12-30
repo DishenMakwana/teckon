@@ -2,12 +2,12 @@
 
 import { ViewTransition } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import SafeImage from "@/components/ui/SafeImage";
 import { formatDate } from "@/lib/utils";
 import { BlogCardProps } from "@/types/blog";
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, scale: 0.9, y: 20 },
   visible: {
     opacity: 1,
@@ -56,7 +56,7 @@ export default function BlogCard({
       <Link
         href={`/blog/${post.slug}`}
         className="flex flex-col flex-grow h-full"
-        onClick={() => setClickedSlug(post.slug)}
+        onClick={(): void => setClickedSlug(post.slug)}
       >
         <div className="relative h-44 overflow-hidden bg-gray-100 shrink-0">
           <ViewTransition

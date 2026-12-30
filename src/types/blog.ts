@@ -12,14 +12,16 @@ export interface BlogPost {
   content: string;
 }
 
+export type BlogPostSummary = Omit<BlogPost, "content">;
+
 export interface BlogCardProps {
-  post: BlogPost;
+  post: BlogPostSummary;
   clickedSlug: string | null;
   setClickedSlug: (slug: string | null) => void;
 }
 
 export interface BlogListProps {
-  posts: BlogPost[];
+  posts: BlogPostSummary[];
 }
 
 export type BlogCategoryFilter =
