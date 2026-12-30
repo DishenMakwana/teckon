@@ -5,7 +5,7 @@ import SafeImage from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BreadcrumbBar from "@/components/ui/BreadcrumbBar";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
 import {
   getProductBySlug,
   getProducts,
@@ -101,7 +101,7 @@ export async function generateMetadata({
   };
 }
 
-export const unstable_instant: boolean = false;
+export const unstable_instant = false;
 
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
   const products: Product[] = await getProducts();
@@ -154,7 +154,6 @@ export default async function ProductDetailPage({
             fill
             sizes="100vw"
             className="object-cover"
-            priority
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/90 to-transparent" />
