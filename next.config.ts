@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const securityHeaders = [
+const securityHeaders: Record<"key" | "value", string>[] = [
   // Prevent clickjacking
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   // Stop MIME-type sniffing
@@ -46,7 +46,9 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
 
-  async headers() {
+  async headers(): Promise<
+    Awaited<ReturnType<NonNullable<NextConfig["headers"]>>>
+  > {
     return [
       // Prevent search engines from indexing optimized images
       {
@@ -76,7 +78,7 @@ const nextConfig: NextConfig = {
       // Long-term cache for other public static assets (fonts, icons, manifests)
       {
         source:
-          "/(favicon\\.ico|favicon\\.svg|teckon\\.ico|teckon\\.png|apple-touch-icon\\.png|site\\.webmanifest)",
+          "/(favicon\\.ico|favicon\\.svg|teckon\\.ico|teckon\\.png|apple-touch-icon\\.png|site\\.webmanifest|brand/.*\\.png)",
         headers: [
           {
             key: "Cache-Control",
