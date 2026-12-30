@@ -145,18 +145,24 @@ export default function Navbar(): React.JSX.Element {
           <Link
             href="/"
             onClick={triggerPreloader}
-            className="flex items-center gap-2.5 group shrink-0"
+            className="flex items-end group shrink-0"
           >
             <BrandLogo
               variant="yellow"
               preload
               className="h-9 sm:h-10 w-auto transition-opacity duration-200 group-hover:opacity-90"
             />
-            <div className="hidden sm:block">
-              <div className="text-white font-bold text-sm leading-tight">
+            <span
+              aria-hidden="true"
+              className="hidden sm:block w-px h-[26px] bg-[#FFBE00]/60 rounded-full shrink-0 mb-[1px] ml-1.5 mr-3"
+            />
+            <div className="hidden sm:flex flex-col justify-end leading-none">
+              <div className="text-white font-bold text-sm leading-none">
                 Quality Spares
               </div>
-              <div className="text-white/70 text-xs">Shreeji Hydraulics</div>
+              <div className="text-white/70 text-xs leading-none mt-[2px]">
+                Shreeji Hydraulics
+              </div>
             </div>
           </Link>
 

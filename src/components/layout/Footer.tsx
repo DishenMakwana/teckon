@@ -20,13 +20,25 @@ export default function Footer(): React.JSX.Element {
               <Link
                 href="/"
                 onClick={triggerPreloader}
-                className="inline-flex items-center group"
+                className="inline-flex items-end group shrink-0"
               >
                 <BrandLogo
                   variant="yellow"
                   className="h-9 sm:h-10 w-auto transition-opacity duration-200 group-hover:opacity-90"
                   sizes="140px"
                 />
+                <span
+                  aria-hidden="true"
+                  className="w-px h-[26px] bg-[#FFBE00]/60 rounded-full shrink-0 mb-[1px] ml-1.5 mr-3"
+                />
+                <div className="flex flex-col justify-end leading-none">
+                  <div className="text-white font-bold text-sm leading-none">
+                    Quality Spares
+                  </div>
+                  <div className="text-white/70 text-xs leading-none mt-[2px]">
+                    Shreeji Hydraulics
+                  </div>
+                </div>
               </Link>
             </div>
             <p className="text-white/70 text-sm leading-relaxed mb-4">
@@ -245,19 +257,29 @@ export default function Footer(): React.JSX.Element {
               </li>
               <li>
                 <a
-                  href="tel:+916351879842"
+                  href={`tel:${COMPANY.phones.mainRaw}`}
                   className="flex items-center gap-2 text-sm text-white/70 hover:text-[#FFBE00] transition-colors"
                 >
-                  <Phone size={14} className="text-[#FFBE00]" /> +91-63518 79842
+                  <Phone size={14} className="text-[#FFBE00] shrink-0" />{" "}
+                  {COMPANY.phones.main} (Office)
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+919426915578"
+                  href={`tel:${COMPANY.phones.jcRaw}`}
                   className="flex items-center gap-2 text-sm text-white/70 hover:text-[#FFBE00] transition-colors"
                 >
-                  <Phone size={14} className="text-[#FFBE00]" /> +91-94269 15578
-                  (Alpesh)
+                  <Phone size={14} className="text-[#FFBE00] shrink-0" />{" "}
+                  {COMPANY.phones.jc} (J.C. Patel)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${COMPANY.phones.alpeshRaw}`}
+                  className="flex items-center gap-2 text-sm text-white/70 hover:text-[#FFBE00] transition-colors"
+                >
+                  <Phone size={14} className="text-[#FFBE00] shrink-0" />{" "}
+                  {COMPANY.phones.alpesh} (Alpesh Patel)
                 </a>
               </li>
               <li>
