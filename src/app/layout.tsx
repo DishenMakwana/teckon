@@ -1,24 +1,24 @@
 import "./globals.css";
 import { Outfit } from "next/font/google";
 import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import QuickAccessRail from "@/components/layout/QuickAccessRail";
-import BackToTop from "@/components/ui/BackToTop";
 import Preloader from "@/components/layout/Preloader";
+import BackToTop from "@/components/ui/BackToTop";
 import { Suspense } from "react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
 
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
-export const viewport = {
+export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/teckon.ico", sizes: "any" },
     ],
-    apple: "/teckon.png",
+    apple: "/apple-icon.png",
   },
   keywords: [
     "Wholesaler & Suppliers Store for Auto Parts",
@@ -181,16 +181,25 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }): React.JSX.Element {
+  const gtmId: string | undefined = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+  const gaId: string | undefined = process.env.NEXT_PUBLIC_GA_ID?.trim();
+
   return (
     <html
       lang="en"
-      className={`${outfit.variable} preloader-active`}
+      className={outfit.variable}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
-      <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID || ""} />
-      <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || ""} />
+      {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
 
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var s=localStorage.getItem("teckon_preloader_always_skip")==="1"||window.matchMedia("(prefers-reduced-motion: reduce)").matches;document.documentElement.setAttribute(s?"data-preloader-skip":"data-preloader-active","1");}catch(e){}`,
+          }}
+        />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <script
           type="application/ld+json"
@@ -200,8 +209,11 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans bg-white text-gray-900 antialiased">
-        <Preloader />
-
+        <Suspense
+          fallback={<div className="teckon-preloader" aria-hidden="true" />}
+        >
+          <Preloader />
+        </Suspense>
         <Suspense fallback={<div className="h-16 bg-[#0B0F19]" />}>
           <Navbar />
         </Suspense>

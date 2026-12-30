@@ -1,4 +1,4 @@
-import { Product } from "./product";
+import { Product } from "@/types/product";
 
 /**
  * Interface representing the state and methods returned by the useProductFilters hook.

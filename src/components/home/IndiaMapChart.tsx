@@ -4,10 +4,10 @@ import { useState } from "react";
 import indiaMap from "@svg-maps/india";
 import { motion, AnimatePresence } from "framer-motion";
 import { Factory, Wrench, Truck, Settings } from "lucide-react";
-import { StateInfo } from "@/types/home";
+import type { StateInfo, MapLocation } from "@/types/home";
 
 /* ── State data ─────────────────────────────────────────────────────── */
-const HIGHLIGHT = new Set(["gj", "rj", "mh", "mp"]);
+const HIGHLIGHT: Set<string> = new Set(["gj", "rj", "mh", "mp"]);
 
 const STATE_INFO: Record<string, StateInfo> = {
   gj: {
@@ -124,13 +124,15 @@ export default function IndiaMapChart(): React.JSX.Element {
                   state: "Madhya Pradesh",
                   note: "Network in Indore & Bhopal",
                 },
-              ].map((item) => {
+              ].map((item: MapLocation): React.JSX.Element => {
                 const isActive = selected === item.id;
                 return (
                   <div
                     key={item.id}
-                    onClick={() =>
-                      setSelected((prev) => (prev === item.id ? null : item.id))
+                    onClick={(): void =>
+                      setSelected((prev: string | null): string | null =>
+                        prev === item.id ? null : item.id
+                      )
                     }
                     className={`flex items-start gap-3 rounded-xl p-2.5 border transition-all duration-200 cursor-pointer ${
                       isActive
@@ -160,14 +162,16 @@ export default function IndiaMapChart(): React.JSX.Element {
               "Strong Reach Across 4 States",
               "Trusted Hydraulic Spares Network",
               "Fast Nationwide Delivery",
-            ].map((chip) => (
-              <span
-                key={chip}
-                className="bg-[#FFBE00] text-[#0B0F19] text-[9px] sm:text-[10px] md:text-[11px] whitespace-nowrap font-black px-2.5 py-1 rounded-full shadow-md"
-              >
-                {chip}
-              </span>
-            ))}
+            ].map(
+              (chip: string): React.JSX.Element => (
+                <span
+                  key={chip}
+                  className="bg-[#FFBE00] text-[#0B0F19] text-[9px] sm:text-[10px] md:text-[11px] whitespace-nowrap font-black px-2.5 py-1 rounded-full shadow-md"
+                >
+                  {chip}
+                </span>
+              )
+            )}
           </div>
         </div>
 
@@ -182,7 +186,11 @@ export default function IndiaMapChart(): React.JSX.Element {
               className="w-full h-auto max-h-[340px]"
             >
               {indiaMap.locations.map(
-                (loc: { id: string; name: string; path: string }) => {
+                (loc: {
+                  id: string;
+                  name: string;
+                  path: string;
+                }): React.JSX.Element => {
                   const isHighlighted = HIGHLIGHT.has(loc.id);
                   const isSelected = selected === loc.id;
                   const isHovered = hovered === loc.id;
@@ -216,11 +224,15 @@ export default function IndiaMapChart(): React.JSX.Element {
                           ? `cursor-pointer ${glowClass}`
                           : "pointer-events-none"
                       }`}
-                      onMouseEnter={() => isHighlighted && setHovered(loc.id)}
-                      onMouseLeave={() => setHovered(null)}
-                      onClick={() =>
+                      onMouseEnter={(): false | void =>
+                        isHighlighted && setHovered(loc.id)
+                      }
+                      onMouseLeave={(): void => setHovered(null)}
+                      onClick={(): false | void =>
                         isHighlighted &&
-                        setSelected((prev) => (prev === loc.id ? null : loc.id))
+                        setSelected((prev: string | null): string | null =>
+                          prev === loc.id ? null : loc.id
+                        )
                       }
                     >
                       <title>{loc.name}</title>
@@ -243,7 +255,7 @@ export default function IndiaMapChart(): React.JSX.Element {
                   transition={{ duration: 0.22, ease: "easeOut" }}
                   className={`rounded-xl border px-4 py-2.5 flex items-center gap-3 ${PANEL_STYLE_CLASSES[activeId]}`}
                 >
-                  {(() => {
+                  {((): React.JSX.Element => {
                     const ActiveIcon = activeInfo.icon;
                     return (
                       <div

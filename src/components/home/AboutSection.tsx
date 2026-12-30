@@ -37,7 +37,6 @@ export default function AboutSection(): React.JSX.Element {
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
-                loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/50 to-transparent" />
             </div>
@@ -76,7 +75,7 @@ export default function AboutSection(): React.JSX.Element {
             </p>
 
             <div className="grid grid-cols-2 gap-4 mb-8">
-              {features.map((item) => {
+              {features.map((item: Feature): React.JSX.Element => {
                 const Icon = item.icon;
                 return (
                   <div

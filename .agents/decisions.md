@@ -7,7 +7,7 @@ This document records the major design and implementation decisions made in the 
 ## ADR 1: Next.js App Router Selection
 - **Status:** Approved
 - **Context:** The site is a modern product showcase website. Next.js App Router provides excellent SEO, server components by default, and page routing.
-- **Decision:** Use Next.js 14/15 App Router. Pages are Server Components by default; Client Components are used only when interactive state is required (e.g. filters, map, interactive forms).
+- **Decision:** Use the installed Next.js 16 App Router (current package baseline: 16.2.9). Read its bundled guides before changing framework APIs. Pages are Server Components by default; Client Components are used only when interactive state is required (e.g. filters, map, interactive forms).
 
 ---
 

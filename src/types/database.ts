@@ -1,6 +1,6 @@
-import { Product } from "./product";
-import { BlogPost } from "./blog";
-import { CompanyInfo } from "./company-info";
+import { Product } from "@/types/product";
+import { BlogPost } from "@/types/blog";
+import { CompanyInfo } from "@/types/company-info";
 
 export interface HomePageData {
   products: Product[];

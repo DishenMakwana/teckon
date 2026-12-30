@@ -58,15 +58,16 @@ export default function WhyChooseUs(): React.JSX.Element {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {usps.map((usp, i) => {
+          {usps.map((usp: Usp, i: number): React.JSX.Element => {
             const Icon = usp.icon;
             return (
               <motion.div
+                whileHover={{ y: -4 }}
                 key={usp.title}
                 initial={{ opacity: 0, y: 40 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="group bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                className="group bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-[box-shadow,background-color,border-color] duration-300"
               >
                 <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-teckon-blue transition-colors">
                   <Icon

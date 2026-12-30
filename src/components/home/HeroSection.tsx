@@ -10,7 +10,7 @@ import {
   Phone,
   ShieldCheck,
 } from "lucide-react";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
 
 export default function HeroSection(): React.JSX.Element {
   return (
@@ -25,8 +25,7 @@ export default function HeroSection(): React.JSX.Element {
           alt="Heavy machinery at construction site"
           fill
           sizes="100vw"
-          priority
-          fetchPriority="high"
+          preload
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/80 via-[#1E293B]/70 to-[#0B0F19]/80" />
@@ -37,25 +36,15 @@ export default function HeroSection(): React.JSX.Element {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-8 md:py-12 flex flex-col justify-center items-center h-full">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 bg-[#FFBE00] text-[#0B0F19] text-[10px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 rounded-full mb-4 md:mb-6 animate-pulse"
-        >
+        <div className="inline-flex items-center gap-2 bg-[#FFBE00] text-[#0B0F19] text-[10px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 rounded-full mb-4 md:mb-6">
           <Factory className="w-3.5 h-3.5 shrink-0 text-[#0B0F19]" />
           <span>
             Wholesaler &amp; Suppliers Store | JCB, L&amp;T, JD, Terex, CAT |
             Earthmoving Spares
           </span>
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-4 md:mb-6"
-        >
+        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-4 md:mb-6">
           <span>Wholesaler &amp; Suppliers Store</span>
           <span className="block text-[#FFBE00]">
             for Auto &amp; Earthmoving Spares
@@ -63,16 +52,11 @@ export default function HeroSection(): React.JSX.Element {
           <span className="block text-lg sm:text-2xl md:text-3xl font-bold text-white/80 mt-1 md:mt-2">
             JCB • L&amp;T • JD • Terex • CAT Machinery
           </span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-white/80 text-xs sm:text-sm md:text-base max-w-2xl mx-auto mb-6 md:mb-8"
-        >
+        <p className="text-white/80 text-xs sm:text-sm md:text-base max-w-2xl mx-auto mb-6 md:mb-8">
           {`${COMPANY.brand} is India's trusted Wholesaler & Suppliers Store for heavy auto parts and earthmoving spares. Since ${COMPANY.founded}, we provide precision-engineered replacement parts for JCB, L&T, JD, Terex, CAT, Tata JD, L770, breakers, and excavator fleets.`}
-        </motion.p>
+        </p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

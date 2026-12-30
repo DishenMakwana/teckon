@@ -42,29 +42,26 @@ Invalidate when:
 
 ## Current Cache
 
-Session: 2026-06-29
-Branch: feat/project-brain
-Domain: meta
+Session: 2026-12-29
+Branch: main
+Commit: f9d0a17 (working changes uncommitted)
+Domain: performance-and-docs
 Complexity: High
 
 Loaded Files:
 
-- project-brain/memory/overview.md
-- project-brain/memory/architecture.md
-
-Graph Nodes: none (docs-only task)
+- `src/components/ui/SafeImage.tsx`, `src/components/blog/BlogList.tsx`, `src/components/home/Testimonials.tsx`, `src/lib/data.ts`, `src/types/blog.ts`
+- Affected `project-brain/features/*`, `project-brain/pages/*`, `project-brain/memory/*`, `project-brain/tasks/completed.md`, `.agents/memory.md`
 
 Recent Files Changed:
 
-- project-brain/system/system.md
-- project-brain/system/workflow.md
-- project-brain/system/planner.md
-- project-brain/runtime/task-classifier.md
-- project-brain/runtime/graph-retriever.md
-- project-brain/runtime/context-loader.md
-- project-brain/runtime/execution-engine.md
-- project-brain/runtime/review-engine.md
-- project-brain/runtime/memory-updater.md
-- project-brain/runtime/graph-updater.md
-- CLAUDE.md
-- AGENTS.md
+- `src/lib/testimonials.ts` (new), `src/lib/company.ts` (new), `src/lib/data.ts`, `src/components/home/Testimonials.tsx`
+- `src/components/ui/SafeImage.tsx` (`preload` support), `src/components/blog/BlogList.tsx` (`preload`)
+- Performance swarm edits across `src/app/`, `src/components/`, `src/utils/countryCodes.ts`, `src/types/`, and 14 compressed binary assets
+- `project-brain/` & `.agents/` synced to match live optimized codebase (`TASK-20261229-02`)
+
+Outcome:
+
+- `/` JS gz reduced `320.3 → 290.3 KB` (`-9.4%`), `PRODUCTS`/`BLOGS`/`EVENTS` completely out of `/` client bundle, `PreloadImg: 7 → 1`, blocking Preloader removed.
+- `/blog` HTML gz reduced `31.7 → 14.6 KB` (`-53.9%`); `/contact` JS gz reduced `342.8 → 296.7 KB` (`-13.4%`); `/sitemap.xml` now `○` Static; 14 media assets compressed `-61.9%`.
+- `npm run lint`, `npm run format`, `npm run typecheck`, `npm run build` (75/75), and doc verifier all PASS. `npm test` remains `1 pass, 5 fail` (pre-existing ESLint rule drift).

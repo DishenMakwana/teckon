@@ -5,7 +5,8 @@
 import dynamic from "next/dynamic";
 
 const DiagnosticsBench = dynamic(
-  () => import("@/components/home/DiagnosticsBench"),
+  (): Promise<typeof import("@/components/home/DiagnosticsBench")> =>
+    import("@/components/home/DiagnosticsBench"),
   { ssr: false }
 );
 

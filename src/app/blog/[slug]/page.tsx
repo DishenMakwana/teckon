@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import SafeImage from "@/components/ui/SafeImage";
 import BreadcrumbBar from "@/components/ui/BreadcrumbBar";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
 import {
   getBlogPostBySlug,
   getBlogPosts,
@@ -105,7 +105,7 @@ export async function generateMetadata({
   };
 }
 
-export const unstable_instant: boolean = false;
+export const unstable_instant = false;
 
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
   const posts: BlogPost[] = await getBlogPosts();
@@ -149,7 +149,6 @@ export default async function BlogPostPage({
               fill
               sizes="100vw"
               className="object-cover"
-              priority
             />
           </ViewTransition>
         </div>

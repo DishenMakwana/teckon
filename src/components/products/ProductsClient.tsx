@@ -1,5 +1,6 @@
 "use client";
 
+import type { Product } from "@/types/product";
 import { useState, useEffect, useCallback, Suspense, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import {
   MessageSquare,
   PackageOpen,
 } from "lucide-react";
-import ProductCard from "./ProductCard";
+import ProductCard from "@/components/products/ProductCard";
 import { useProductFilters } from "@/hooks/useProductFilters";
 import { ProductCategoryTab } from "@/types/product-components";
 
@@ -59,7 +60,7 @@ function ProductsContent(): React.JSX.Element {
   const loadMoreRef = useRef<HTMLDivElement>(null);
 
   // Stable callback — no deps since scrollRef never changes reference.
-  const checkScroll = useCallback(() => {
+  const checkScroll = useCallback((): void => {
     const el = scrollRef.current;
     if (el) {
       const { scrollLeft, scrollWidth, clientWidth } = el;
@@ -69,18 +70,18 @@ function ProductsContent(): React.JSX.Element {
   }, []);
 
   // Recalculate scroll indicators on mount, resize, and when displayed list changes.
-  useEffect(() => {
+  useEffect((): (() => void) => {
     checkScroll();
     window.addEventListener("resize", checkScroll);
-    return () => window.removeEventListener("resize", checkScroll);
+    return (): void => window.removeEventListener("resize", checkScroll);
   }, [displayList, checkScroll]);
 
   // Load more on scroll intersection (Infinite Scroll)
-  useEffect(() => {
+  useEffect((): (() => void) | undefined => {
     if (visibleCount >= displayList.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
+    const observer: IntersectionObserver = new IntersectionObserver(
+      (entries: IntersectionObserverEntry[]): void => {
         const first = entries[0];
         if (first.isIntersecting) {
           loadMore();
@@ -94,7 +95,7 @@ function ProductsContent(): React.JSX.Element {
     }
     observerRef.current = observer;
 
-    return () => {
+    return (): void => {
       if (observerRef.current) {
         observerRef.current.disconnect();
       }
@@ -116,8 +117,8 @@ function ProductsContent(): React.JSX.Element {
             alt="Warehouse shelves organized with heavy machinery hydraulic spare parts"
             fill
             sizes="100vw"
-            className="object-cover"
             priority
+            className="object-cover"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/90 to-transparent" />
@@ -138,28 +139,28 @@ function ProductsContent(): React.JSX.Element {
       <section id="catalog" className="py-16 bg-gray-50/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Search & Dribbble Sliding Tag Filter Bar */}
-          <div className="flex flex-col lg:flex-row gap-6 justify-between items-stretch lg:items-center mb-12 w-full bg-white p-4 rounded-3xl border border-gray-100 shadow-sm">
+          <div className="flex flex-col lg:flex-row gap-6 justify-between items-stretch lg:items-center mb-12 w-full bg-[#0B0F19] p-4 rounded-3xl border border-white/10 shadow-xl">
             {/* Search Bar & Toggles */}
             <div className="flex flex-col sm:flex-row gap-3 w-full lg:max-w-md shrink-0">
               <div className="relative flex-grow">
                 <span className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                  <Search className="h-5 w-5 text-gray-400" />
+                  <Search className="h-5 w-5 text-white/50" />
                 </span>
                 <input
                   type="text"
                   placeholder="Search catalog..."
                   value={searchVal}
-                  onChange={(e) => {
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>): void => {
                     const val = e.target.value;
                     setSearchVal(val);
                     handleSearch(val);
                   }}
-                  className="w-full pl-11 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-2xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FFBE00] focus:border-[#FFBE00] focus:bg-white transition-all duration-300 font-bold text-sm"
+                  className="w-full pl-11 pr-10 py-3 bg-white/5 border border-white/15 rounded-2xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#FFBE00] focus:border-[#FFBE00] focus:bg-[#0B0F19] transition-all duration-300 font-bold text-sm"
                 />
                 {searchVal && (
                   <button
                     onClick={clearSearch}
-                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+                    className="absolute inset-y-0 right-0 flex items-center pr-3 text-white/50 hover:text-white transition-colors cursor-pointer"
                   >
                     <X className="h-4.5 w-4.5" />
                   </button>
@@ -171,8 +172,8 @@ function ProductsContent(): React.JSX.Element {
                 onClick={handleMostUsedToggle}
                 className={`flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl border text-xs font-black uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap select-none ${
                   showMostUsed
-                    ? "bg-[#FFBE00]/15 text-[#9A3412] border-[#FFBE00] shadow-sm font-extrabold"
-                    : "bg-gray-50 border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-100/50"
+                    ? "bg-[#FFBE00] text-[#0B0F19] border-[#FFBE00] shadow-sm font-extrabold"
+                    : "bg-white/5 border-white/15 text-white/80 hover:bg-white hover:text-[#0B0F19] hover:border-white"
                 }`}
               >
                 <span>Customer Choice</span>
@@ -181,14 +182,18 @@ function ProductsContent(): React.JSX.Element {
               {/* Limited Stock Toggle */}
               <button
                 onClick={handleLimitedToggle}
-                className={`flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl border text-xs font-black uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap select-none ${
+                className={`group flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl border text-xs font-black uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap select-none ${
                   showLimited
-                    ? "bg-amber-50 text-amber-700 border-amber-400 shadow-sm font-extrabold"
-                    : "bg-gray-50 border-gray-200 text-gray-500 hover:text-gray-800 hover:bg-gray-100/50"
+                    ? "bg-amber-400 text-[#0B0F19] border-amber-400 shadow-sm font-extrabold"
+                    : "bg-white/5 border-white/15 text-white/80 hover:bg-white hover:text-[#0B0F19] hover:border-white"
                 }`}
               >
                 <span
-                  className={`w-1.5 h-1.5 rounded-full ${showLimited ? "bg-amber-500 animate-pulse" : "bg-gray-400"}`}
+                  className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                    showLimited
+                      ? "bg-[#0B0F19] animate-pulse"
+                      : "bg-white/40 group-hover:bg-[#0B0F19]"
+                  }`}
                 />
                 <span>Limited</span>
               </button>
@@ -204,9 +209,9 @@ function ProductsContent(): React.JSX.Element {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-0 top-0 bottom-0 flex items-center pr-8 pl-1 bg-gradient-to-r from-white via-white/95 to-transparent pointer-events-none z-10"
+                    className="absolute left-0 top-0 bottom-0 flex items-center pr-8 pl-1 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/95 to-transparent pointer-events-none z-10"
                   >
-                    <ChevronLeft className="h-4 w-4 text-gray-400 animate-pulse" />
+                    <ChevronLeft className="h-4 w-4 text-white/60 animate-pulse" />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -218,33 +223,35 @@ function ProductsContent(): React.JSX.Element {
                 className="flex-1 overflow-x-auto scrollbar-none py-1"
               >
                 <div className="flex items-center gap-1.5 pr-8 min-w-max">
-                  {categories.map((cat) => {
-                    const isSelected = active === cat.id;
-                    return (
-                      <button
-                        key={cat.id}
-                        onClick={() => handleCategoryChange(cat.id)}
-                        className={`relative px-4 py-2.5 rounded-xl text-xs font-black tracking-wide whitespace-nowrap transition-colors cursor-pointer select-none focus:outline-none ${
-                          isSelected
-                            ? "text-[#0B0F19]"
-                            : "text-gray-500 hover:text-gray-800 hover:bg-gray-100/50"
-                        }`}
-                      >
-                        {isSelected && (
-                          <motion.span
-                            layoutId="activeProductCategoryPill"
-                            className="absolute inset-0 bg-[#FFBE00] rounded-xl z-0 shadow-sm"
-                            transition={{
-                              type: "spring",
-                              stiffness: 350,
-                              damping: 28,
-                            }}
-                          />
-                        )}
-                        <span className="relative z-10">{cat.label}</span>
-                      </button>
-                    );
-                  })}
+                  {categories.map(
+                    (cat: ProductCategoryTab): React.JSX.Element => {
+                      const isSelected = active === cat.id;
+                      return (
+                        <button
+                          key={cat.id}
+                          onClick={(): void => handleCategoryChange(cat.id)}
+                          className={`relative px-4 py-2.5 rounded-xl text-xs font-black tracking-wide whitespace-nowrap transition-colors cursor-pointer select-none focus:outline-none ${
+                            isSelected
+                              ? "text-[#0B0F19]"
+                              : "text-white/80 hover:bg-white hover:text-[#0B0F19]"
+                          }`}
+                        >
+                          {isSelected && (
+                            <motion.span
+                              layoutId="activeProductCategoryPill"
+                              className="absolute inset-0 bg-[#FFBE00] rounded-xl z-0 shadow-sm"
+                              transition={{
+                                type: "spring",
+                                stiffness: 350,
+                                damping: 28,
+                              }}
+                            />
+                          )}
+                          <span className="relative z-10">{cat.label}</span>
+                        </button>
+                      );
+                    }
+                  )}
                 </div>
               </div>
 
@@ -256,9 +263,9 @@ function ProductsContent(): React.JSX.Element {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute right-0 top-0 bottom-0 flex items-center pl-8 pr-1 bg-gradient-to-l from-white via-white/95 to-transparent pointer-events-none z-10"
+                    className="absolute right-0 top-0 bottom-0 flex items-center pl-8 pr-1 bg-gradient-to-l from-[#0B0F19] via-[#0B0F19]/95 to-transparent pointer-events-none z-10"
                   >
-                    <ChevronRight className="h-4 w-4 text-gray-400 animate-pulse" />
+                    <ChevronRight className="h-4 w-4 text-white/60 animate-pulse" />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -281,14 +288,16 @@ function ProductsContent(): React.JSX.Element {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <AnimatePresence mode="popLayout">
-                {visibleProducts.map((product) => (
-                  <ProductCard
-                    key={product.slug}
-                    product={product}
-                    clickedSlug={clickedSlug}
-                    setClickedSlug={setClickedSlug}
-                  />
-                ))}
+                {visibleProducts.map(
+                  (product: Product): React.JSX.Element => (
+                    <ProductCard
+                      key={product.slug}
+                      product={product}
+                      clickedSlug={clickedSlug}
+                      setClickedSlug={setClickedSlug}
+                    />
+                  )
+                )}
               </AnimatePresence>
             </div>
           )}

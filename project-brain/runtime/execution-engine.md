@@ -16,40 +16,9 @@ No review occurs during execution.
 
 ---
 
-## This Project's Execution Rules
+## Project Rules
 
-Derived from `memory/patterns.md` and `memory/frontend.md`:
-
-### Component Location
-
-- Client/interactive components → `src/components/<feature>/` only
-- `src/app/` folders → routing files only (`page.tsx`, `layout.tsx`, etc.)
-- Import via `@/components/` alias
-
-### Code Style
-
-- Prettier: `semi: true`, `trailingComma: "es5"`, `tabWidth: 2`, `printWidth: 80`
-- ESLint: `eslint-config-next/core-web-vitals` + TypeScript strict
-- No `<img>` — use `next/image`
-- No `<a>` for internal links — use `next/link`
-- No `any` type unless absolutely necessary
-- Add `as const` to `type: "spring"` in Framer Motion variants
-
-### Data
-
-- All product/blog/review data lives in `src/lib/data.ts` — never hardcode in components
-- Import: `import { products, blogs, reviews } from '@/lib/data'`
-
-### Animations
-
-- Card hover: use `whileHover` not CSS `hover:` (avoids animation engine conflict)
-- Card entry: `hidden → visible → exit` spring variants
-- Add `as const` on spring type to satisfy TypeScript
-
-### URL Params
-
-- Filters sync to URL via `useSearchParams` + `useRouter`
-- Wrap `useSearchParams` consumers in `<Suspense>` to avoid SSR errors
+Apply `memory/patterns.md`, `standards/typescript.md`, and `standards/engineering.md`. Those files own component/data placement, annotations, image/link behavior, animation, server validation, and exception policy; do not maintain contradictory copies here.
 
 ---
 
@@ -65,6 +34,6 @@ Derived from `memory/patterns.md` and `memory/frontend.md`:
 ## Constraints
 
 - Zero tolerance for nested `<a>` / `<Link>` tags
-- Never skip TypeScript types (`any` only as last resort)
+- Never use explicit `any`; narrow `unknown` at trust boundaries
 - Never break existing component props without updating all callers
 - Never modify `project-brain/graph/` files directly

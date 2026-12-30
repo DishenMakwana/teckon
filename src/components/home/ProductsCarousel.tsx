@@ -1,55 +1,23 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import type { Product } from "@/types/product";
+import type { ProductsCarouselProps } from "@/types/home";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
-import { PRODUCTS } from "@/lib/data";
 import ProductCard from "@/components/products/ProductCard";
 
 import "swiper/css";
 import "swiper/css/pagination";
 
-const categoriesList = [
-  "jcb",
-  "hitachi",
-  "terex",
-  "cat",
-  "breakers",
-  "l770",
-  "excavator",
-  "filters",
-  "general",
-];
-
-// Pre-select one product from each category for SSR stability
-const defaultProducts = categoriesList
-  .map((cat) => PRODUCTS.find((p) => p.category === cat))
-  .filter(Boolean) as typeof PRODUCTS;
-
-export default function ProductsCarousel(): React.JSX.Element {
+export default function ProductsCarousel({
+  products,
+}: ProductsCarouselProps): React.JSX.Element {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
-  const [products, setProducts] = useState<typeof PRODUCTS>(defaultProducts);
   const [clickedSlug, setClickedSlug] = useState<string | null>(null);
-
-  useEffect(() => {
-    // Pick one random product from each category
-    const selected: typeof PRODUCTS = [];
-    for (const cat of categoriesList) {
-      const catProducts = PRODUCTS.filter((p) => p.category === cat);
-      if (catProducts.length > 0) {
-        const randomProduct =
-          catProducts[Math.floor(Math.random() * catProducts.length)];
-        selected.push(randomProduct);
-      }
-    }
-    const timer = setTimeout(() => {
-      setProducts(selected);
-    }, 0);
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <section id="catalogue" className="py-20 bg-white" ref={ref}>
@@ -90,18 +58,20 @@ export default function ProductsCarousel(): React.JSX.Element {
             }}
             className=""
           >
-            {products.map((product) => (
-              <SwiperSlide
-                key={product.slug}
-                className="pb-12 flex animate-fade-in"
-              >
-                <ProductCard
-                  product={product}
-                  clickedSlug={clickedSlug}
-                  setClickedSlug={setClickedSlug}
-                />
-              </SwiperSlide>
-            ))}
+            {products.map(
+              (product: Product): React.JSX.Element => (
+                <SwiperSlide
+                  key={product.slug}
+                  className="pb-12 flex animate-fade-in"
+                >
+                  <ProductCard
+                    product={product}
+                    clickedSlug={clickedSlug}
+                    setClickedSlug={setClickedSlug}
+                  />
+                </SwiperSlide>
+              )
+            )}
           </Swiper>
         </motion.div>
 

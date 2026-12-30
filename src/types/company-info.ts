@@ -40,3 +40,16 @@ export interface CompanyInfo {
   social: CompanySocialInfo;
   certifications: string[];
 }
+
+export interface CompanyEvent {
+  type: string;
+  name: string;
+  year: string;
+  location: string;
+  image: string;
+  description: string;
+}
+
+export interface EventsClientProps {
+  events: CompanyEvent[];
+}

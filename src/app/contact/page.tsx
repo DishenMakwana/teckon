@@ -3,7 +3,8 @@ import dynamic from "next/dynamic";
 import { COMPANY } from "@/lib/data";
 
 const ContactClient = dynamic(
-  () => import("@/components/contact/ContactClient"),
+  (): Promise<typeof import("@/components/contact/ContactClient")> =>
+    import("@/components/contact/ContactClient"),
   { ssr: true }
 );
 

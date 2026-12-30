@@ -1,5 +1,7 @@
 "use client";
 
+import { TESTIMONIALS } from "@/lib/testimonials";
+
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Star } from "lucide-react";
@@ -9,51 +11,6 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 import { Testimonial } from "@/types/home";
-
-const testimonials: Testimonial[] = [
-  {
-    name: "Rajesh Kumar",
-    company: "Kumar Construction, Jaipur",
-    quote:
-      "Teckon has been our go-to supplier for JCB hydraulic spares for over 5 years. The quality is consistently excellent and delivery is always on time. Our fleet downtime has reduced by 30%.",
-    rating: 5,
-  },
-  {
-    name: "Manish Desai",
-    company: "Desai Earthmovers, Pune",
-    quote:
-      "When our Terex loader's hydraulic cylinder failed on-site, Teckon had the exact replacement part delivered within 24 hours. Outstanding service and genuine quality parts.",
-    rating: 5,
-  },
-  {
-    name: "Suresh Agarwal",
-    company: "Agarwal Infrastructure, Indore",
-    quote:
-      "We've been sourcing CAT 424 hydraulic components from Teckon for 3 years. Their pricing is competitive and the parts match OEM specifications perfectly. Highly recommended.",
-    rating: 5,
-  },
-  {
-    name: "Vikram Singh",
-    company: "Singh Mining & Earthmovers, Udaipur",
-    quote:
-      "The Hitachi EX200 hydraulic pump spares we bought from Teckon have outperformed any other aftermarket spares we tried. Pressure stands solid at 350 bar under heavy load.",
-    rating: 5,
-  },
-  {
-    name: "Aniket Shinde",
-    company: "Shinde Excavations, Nashik",
-    quote:
-      "Incredibly durable hydraulic seals and cylinder kits for our JCB 3CX fleet. We've experienced zero oil leakage since switching to Teckon's parts. Extremely satisfied!",
-    rating: 5,
-  },
-  {
-    name: "Devendra Rathore",
-    company: "Rathore Roadworks, Indore",
-    quote:
-      "Their final drive motors and swing motor parts for Hitachi Zaxis-120 excavators are top-tier. Sourced multiple parts and all fit perfectly. Pricing is very competitive.",
-    rating: 5,
-  },
-];
 
 const gradients: string[] = [
   "from-[#FF6B35] to-[#FFBE00]",
@@ -110,63 +67,67 @@ export default function Testimonials(): React.JSX.Element {
             }}
             className="testimonial-swiper"
           >
-            {testimonials.map((t, i) => {
-              const initials = t.name
-                .split(" ")
-                .map((n) => n[0])
-                .join("");
-              const gradient = gradients[i % gradients.length];
+            {TESTIMONIALS.map(
+              (t: Testimonial, i: number): React.JSX.Element => {
+                const initials = t.name
+                  .split(" ")
+                  .map((n: string): string => n[0])
+                  .join("");
+                const gradient = gradients[i % gradients.length];
 
-              return (
-                <SwiperSlide key={t.name} className="h-auto pb-12">
-                  <div className="group bg-slate-50 rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 hover:bg-white hover:border-gray-200 hover:shadow-xl transition-all duration-300 relative overflow-hidden flex flex-col justify-between h-full min-h-[280px]">
-                    {/* Card Accent Top Line */}
-                    <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#FFBE00] to-[#FF6B35] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                return (
+                  <SwiperSlide key={t.name} className="h-auto pb-12">
+                    <div className="group bg-slate-50 rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100 hover:bg-white hover:border-gray-200 hover:shadow-xl transition-all duration-300 relative overflow-hidden flex flex-col justify-between h-full min-h-[280px]">
+                      {/* Card Accent Top Line */}
+                      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#FFBE00] to-[#FF6B35] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
 
-                    <div>
-                      {/* Header with Avatar and Reviewer Info */}
-                      <div className="flex items-center gap-4 mb-5">
-                        {/* Initial Avatar */}
-                        <div
-                          className={`w-12 h-12 rounded-full bg-gradient-to-br ${gradient} text-white flex items-center justify-center font-black text-sm shadow-md shrink-0 select-none`}
-                        >
-                          {initials}
-                        </div>
-                        <div>
-                          <div className="font-extrabold text-[#0B0F19] text-base leading-snug group-hover:text-[#FF6B35] transition-colors">
-                            {t.name}
+                      <div>
+                        {/* Header with Avatar and Reviewer Info */}
+                        <div className="flex items-center gap-4 mb-5">
+                          {/* Initial Avatar */}
+                          <div
+                            className={`w-12 h-12 rounded-full bg-gradient-to-br ${gradient} text-white flex items-center justify-center font-black text-sm shadow-md shrink-0 select-none`}
+                          >
+                            {initials}
                           </div>
-                          <span className="text-gray-600 text-xs font-semibold block mt-0.5">
-                            {t.company}
-                          </span>
+                          <div>
+                            <div className="font-extrabold text-[#0B0F19] text-base leading-snug group-hover:text-[#FF6B35] transition-colors">
+                              {t.name}
+                            </div>
+                            <span className="text-gray-600 text-xs font-semibold block mt-0.5">
+                              {t.company}
+                            </span>
+                          </div>
                         </div>
+
+                        {/* Star Rating - prominent position */}
+                        <div className="flex gap-1 mb-4">
+                          {Array.from({ length: t.rating }).map(
+                            (_: unknown, j: number): React.JSX.Element => (
+                              <Star
+                                key={j}
+                                size={15}
+                                className="text-[#FFBE00] fill-[#FFBE00]"
+                              />
+                            )
+                          )}
+                        </div>
+
+                        {/* Quote */}
+                        <p className="text-gray-600 text-sm leading-relaxed italic relative z-10">
+                          &ldquo;{t.quote}&rdquo;
+                        </p>
                       </div>
 
-                      {/* Star Rating - prominent position */}
-                      <div className="flex gap-1 mb-4">
-                        {Array.from({ length: t.rating }).map((_, j) => (
-                          <Star
-                            key={j}
-                            size={15}
-                            className="text-[#FFBE00] fill-[#FFBE00]"
-                          />
-                        ))}
+                      {/* Decorative large quote mark */}
+                      <div className="absolute bottom-2 right-6 text-slate-200 pointer-events-none font-serif text-8xl select-none leading-none opacity-45 group-hover:text-[#FF6B35]/10 group-hover:opacity-60 transition-all duration-300">
+                        ”
                       </div>
-
-                      {/* Quote */}
-                      <p className="text-gray-600 text-sm leading-relaxed italic relative z-10">
-                        &ldquo;{t.quote}&rdquo;
-                      </p>
                     </div>
-
-                    {/* Decorative large quote mark */}
-                    <div className="absolute bottom-2 right-6 text-slate-200 pointer-events-none font-serif text-8xl select-none leading-none opacity-45 group-hover:text-[#FF6B35]/10 group-hover:opacity-60 transition-all duration-300">
-                      ”
-                    </div>
-                  </div>
-                </SwiperSlide>
-              );
-            })}
+                  </SwiperSlide>
+                );
+              }
+            )}
           </Swiper>
         </motion.div>
       </div>

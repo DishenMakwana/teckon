@@ -4,14 +4,18 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import dynamic from "next/dynamic";
 
-const IndiaMap = dynamic(() => import("./IndiaMapChart"), {
-  ssr: false,
-  loading: () => (
-    <div className="h-96 bg-gray-100 rounded-2xl flex items-center justify-center">
-      <div className="text-gray-400">Loading map...</div>
-    </div>
-  ),
-});
+const IndiaMap = dynamic(
+  (): Promise<typeof import("@/components/home/IndiaMapChart")> =>
+    import("@/components/home/IndiaMapChart"),
+  {
+    ssr: false,
+    loading: (): React.JSX.Element => (
+      <div className="h-[500px] bg-white/5 rounded-2xl flex items-center justify-center">
+        <div className="text-white/40 text-sm">Loading map...</div>
+      </div>
+    ),
+  }
+);
 
 export default function GlobalPresence(): React.JSX.Element {
   const ref = useRef(null);

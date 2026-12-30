@@ -91,16 +91,16 @@ export default function TermsClient(): React.JSX.Element {
 
   // Filter sections by search query
   const filteredSections = SECTIONS.filter(
-    (s) =>
+    (s: Section): boolean =>
       s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.tldr.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   // Set up Intersection Observer to track scroll position
-  useEffect(() => {
+  useEffect((): (() => void) => {
     const handleIntersect = (entries: IntersectionObserverEntry[]): void => {
-      entries.forEach((entry) => {
+      entries.forEach((entry: IntersectionObserverEntry): void => {
         if (entry.isIntersecting) {
           setActiveSection(entry.target.id);
         }
@@ -111,14 +111,14 @@ export default function TermsClient(): React.JSX.Element {
       rootMargin: "-20% 0px -60% 0px", // triggers when section is in the middle of viewport
     });
 
-    SECTIONS.forEach((s) => {
+    SECTIONS.forEach((s: Section): void => {
       const el = document.getElementById(s.id);
       if (el && observerRef.current) {
         observerRef.current.observe(el);
       }
     });
 
-    return () => {
+    return (): void => {
       if (observerRef.current) {
         observerRef.current.disconnect();
       }
@@ -137,7 +137,7 @@ export default function TermsClient(): React.JSX.Element {
     const url = `${window.location.origin}${window.location.pathname}#${id}`;
     navigator.clipboard.writeText(url);
     setCopiedSection(id);
-    setTimeout(() => setCopiedSection(null), 2000);
+    setTimeout((): void => setCopiedSection(null), 2000);
   };
 
   const handlePrint = (): void => {
@@ -161,7 +161,6 @@ export default function TermsClient(): React.JSX.Element {
             fill
             sizes="100vw"
             className="object-cover"
-            priority
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/90 to-transparent" />
@@ -197,12 +196,14 @@ export default function TermsClient(): React.JSX.Element {
                     type="text"
                     placeholder="Search keywords..."
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>): void =>
+                      setSearchQuery(e.target.value)
+                    }
                     className="w-full pl-4 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#FFBE00] focus:border-[#FFBE00] focus:bg-white transition-all font-semibold"
                   />
                   {searchQuery && (
                     <button
-                      onClick={() => setSearchQuery("")}
+                      onClick={(): void => setSearchQuery("")}
                       className="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 text-xs font-black cursor-pointer"
                     >
                       CLEAR
@@ -218,16 +219,16 @@ export default function TermsClient(): React.JSX.Element {
                   <span>Sections</span>
                 </span>
                 <nav className="flex flex-col gap-1.5">
-                  {SECTIONS.map((s) => {
+                  {SECTIONS.map((s: Section): React.JSX.Element | null => {
                     const isSectionVisible = filteredSections.some(
-                      (fs) => fs.id === s.id
+                      (fs: Section): boolean => fs.id === s.id
                     );
                     if (!isSectionVisible) return null;
                     const isActive = activeSection === s.id;
                     return (
                       <button
                         key={s.id}
-                        onClick={() => scrollToSection(s.id)}
+                        onClick={(): void => scrollToSection(s.id)}
                         className={`text-left text-xs font-extrabold px-3 py-2.5 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
                           isActive
                             ? "bg-[#FFBE00]/15 text-[#9A3412] border-l-3 border-[#FFBE00] pl-2.5 shadow-sm"
@@ -293,7 +294,7 @@ export default function TermsClient(): React.JSX.Element {
 
                 {/* Section blocks */}
                 <div className="space-y-10 print:space-y-6">
-                  {filteredSections.map((s) => {
+                  {filteredSections.map((s: Section): React.JSX.Element => {
                     const isCopied = copiedSection === s.id;
                     return (
                       <article
@@ -307,7 +308,7 @@ export default function TermsClient(): React.JSX.Element {
                             {s.title}
                           </h2>
                           <button
-                            onClick={() => copyLink(s.id)}
+                            onClick={(): void => copyLink(s.id)}
                             className="p-1.5 rounded-lg bg-slate-50 hover:bg-[#FFBE00]/10 text-slate-400 hover:text-[#9A3412] border border-slate-200 transition-all flex items-center justify-center gap-1 text-[9px] font-black uppercase tracking-wider cursor-pointer print:hidden"
                             title="Copy link to this section"
                           >
@@ -359,7 +360,7 @@ export default function TermsClient(): React.JSX.Element {
                         No sections match your search terms.
                       </p>
                       <button
-                        onClick={() => setSearchQuery("")}
+                        onClick={(): void => setSearchQuery("")}
                         className="mt-3 text-xs font-black text-[#FF6B35] hover:underline uppercase"
                       >
                         Reset Search Filter

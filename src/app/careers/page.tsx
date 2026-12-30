@@ -3,7 +3,7 @@ import Image from "next/image";
 import BreadcrumbBar from "@/components/ui/BreadcrumbBar";
 import { Rocket, Users, Trophy, Mail } from "lucide-react";
 import { CultureValue } from "@/types/careers";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
@@ -69,7 +69,6 @@ export default function CareersPage(): React.JSX.Element {
             fill
             sizes="100vw"
             className="object-cover"
-            priority
           />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -95,7 +94,7 @@ export default function CareersPage(): React.JSX.Element {
             <h2 className="text-4xl font-black text-[#111111]">Our Culture</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {cultureValues.map((v) => {
+            {cultureValues.map((v: CultureValue): React.JSX.Element => {
               const Icon = v.icon;
               return (
                 <div
@@ -146,7 +145,7 @@ export default function CareersPage(): React.JSX.Element {
               matching opportunity.
             </p>
             <a
-              href="mailto:shreejihyd4008@gmail.com?subject=Resume%20Submission%20—%20Teckon%E2%84%A2%20Quality%20Spares"
+              href="mailto:shreejihyd4008@gmail.com?subject=Resume%20Submission%20—%20Teckon%C2%AE%20Quality%20Spares"
               className="inline-flex items-center gap-2 bg-[#FFBE00] text-[#0B0F19] font-bold px-8 py-4 rounded-xl hover:bg-[#d99e00] transition-colors text-base shadow-md"
             >
               <Mail className="w-5 h-5 shrink-0" />

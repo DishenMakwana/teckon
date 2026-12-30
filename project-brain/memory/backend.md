@@ -14,13 +14,13 @@ All "backend" = React Server Components + Server Actions.
 ## Server Actions
 - Location: `src/app/actions/`
 - Used for form submissions (e.g. contact/inquiry form)
-- No external API calls currently
+- `sendInquiryAction` validates input with Zod, escapes email HTML, and calls Resend.
 
 ## No Backend Services
 - No database server (data is static in `src/lib/data.ts`)
 - No authentication
 - No session management
-- No external API integrations (future: e-commerce checkout planned)
+- Resend is the current email delivery integration; no checkout/payment integration exists.
 
 ## Future Roadmap (per Terms/Privacy disclosures)
 - E-commerce transition planned: checkout data collection, payment gateway

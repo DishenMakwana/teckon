@@ -18,3 +18,20 @@ export interface BreadcrumbBarProps {
 export interface SafeImageProps extends Omit<ImageProps, "onError"> {
   fallbackText?: string;
 }
+
+export interface HoverCardProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/** Visual colorway variant for the TECKON® PNG brand mark. */
+export type BrandLogoVariant = "dark-badge" | "yellow";
+
+/** Props accepted by the shared BrandLogo component. */
+export interface BrandLogoProps {
+  variant?: BrandLogoVariant;
+  className?: string;
+  preload?: boolean;
+  priority?: boolean;
+  sizes?: string;
+}

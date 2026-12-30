@@ -7,7 +7,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import SafeImage from "@/components/ui/SafeImage";
 import { formatDate } from "@/lib/utils";
-import { BlogListProps, BlogCategoryFilter } from "@/types/blog";
+import type {
+  BlogListProps,
+  BlogCategoryFilter,
+  BlogPostSummary,
+} from "@/types/blog";
 import {
   Search,
   X,
@@ -16,7 +20,7 @@ import {
   Newspaper,
   Flame,
 } from "lucide-react";
-import BlogCard from "./BlogCard";
+import BlogCard from "@/components/blog/BlogCard";
 
 function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
   const router = useRouter();
@@ -54,7 +58,9 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
   const handleSearch = useDebouncedCallback((term: string): void => {
     const currentSearch = searchParams.get("search") || "";
     if (term !== currentSearch) {
-      const params = new URLSearchParams(searchParams.toString());
+      const params: URLSearchParams = new URLSearchParams(
+        searchParams.toString()
+      );
       if (term) {
         params.set("search", term);
       } else {
@@ -66,7 +72,9 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
 
   const handleCategoryChange = (categoryId: string): void => {
     setActiveCategory(categoryId as BlogCategoryFilter);
-    const params = new URLSearchParams(searchParams.toString());
+    const params: URLSearchParams = new URLSearchParams(
+      searchParams.toString()
+    );
     if (categoryId === "All") {
       params.delete("category");
     } else {
@@ -76,13 +84,15 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
   };
 
   // Dynamically get unique categories
-  const categories = [
+  const categories: string[] = [
     "All",
-    ...Array.from(new Set(posts.map((p) => p.category))),
+    ...Array.from(
+      new Set(posts.map((p: BlogPostSummary): string => p.category))
+    ),
   ];
 
   // Filter posts based on active category AND searchVal
-  const filteredPosts = posts.filter((post) => {
+  const filteredPosts = posts.filter((post: BlogPostSummary): boolean => {
     const matchesCategory =
       activeCategory === "All" || post.category === activeCategory;
 
@@ -107,10 +117,10 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
   };
 
   // Recalculate scroll states on mount, resize, and data changes
-  useEffect(() => {
+  useEffect((): (() => void) => {
     checkScroll();
     window.addEventListener("resize", checkScroll);
-    return () => window.removeEventListener("resize", checkScroll);
+    return (): void => window.removeEventListener("resize", checkScroll);
   }, [filteredPosts]);
 
   // Featured Article layout determinations (only when viewing "All" and search is empty)
@@ -132,7 +142,7 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
             type="text"
             placeholder="Search articles..."
             value={searchVal}
-            onChange={(e) => {
+            onChange={(e: React.ChangeEvent<HTMLInputElement>): void => {
               const val = e.target.value;
               setSearchVal(val);
               handleSearch(val);
@@ -141,7 +151,7 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
           />
           {searchVal && (
             <button
-              onClick={() => {
+              onClick={(): void => {
                 setSearchVal("");
                 handleSearch("");
               }}
@@ -176,12 +186,12 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
             className="flex-1 overflow-x-auto scrollbar-none py-1"
           >
             <div className="flex items-center gap-1.5 pr-8 min-w-max">
-              {categories.map((cat) => {
+              {categories.map((cat: string): React.JSX.Element => {
                 const isSelected = activeCategory === cat;
                 return (
                   <button
                     key={cat}
-                    onClick={() => handleCategoryChange(cat)}
+                    onClick={(): void => handleCategoryChange(cat)}
                     className={`relative px-4 py-2.5 rounded-xl text-xs font-black tracking-wide whitespace-nowrap transition-colors cursor-pointer select-none focus:outline-none ${
                       isSelected
                         ? "text-[#0B0F19]"
@@ -256,7 +266,7 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
                     fill
                     sizes="(max-width: 1024px) 100vw, 55vw"
                     className="object-cover group-hover:scale-[1.01] transition-transform duration-500"
-                    priority
+                    preload
                   />
                 </ViewTransition>
                 <span className="absolute top-4 left-4 bg-[#FF6B35] text-white text-[9px] font-black px-3.5 py-1.5 rounded-lg uppercase tracking-widest shadow-sm flex items-center gap-1.5">
@@ -304,14 +314,16 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
           {/* Articles Grid (Remaining/Filtered posts) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <AnimatePresence mode="popLayout">
-              {gridPosts.map((post) => (
-                <BlogCard
-                  key={post.slug}
-                  post={post}
-                  clickedSlug={clickedSlug}
-                  setClickedSlug={setClickedSlug}
-                />
-              ))}
+              {gridPosts.map(
+                (post: BlogPostSummary): React.JSX.Element => (
+                  <BlogCard
+                    key={post.slug}
+                    post={post}
+                    clickedSlug={clickedSlug}
+                    setClickedSlug={setClickedSlug}
+                  />
+                )
+              )}
             </AnimatePresence>
           </div>
         </div>

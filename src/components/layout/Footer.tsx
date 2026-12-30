@@ -3,7 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MessageCircle, Mail, Phone, MapPin, ChevronRight } from "lucide-react";
-import { COMPANY } from "@/lib/data";
+import { COMPANY } from "@/lib/company";
+import BrandLogo from "@/components/ui/BrandLogo";
+import { triggerPreloader } from "@/components/layout/preloaderConfig";
 
 export default function Footer(): React.JSX.Element {
   const year: number = 2026;
@@ -17,27 +19,26 @@ export default function Footer(): React.JSX.Element {
             <div className="flex items-center gap-2 mb-4">
               <Link
                 href="/"
-                className="bg-[#FFBE00] text-[#0B0F19] px-3.5 py-1.5 rounded-lg font-black text-lg hover:bg-[#1E293B] hover:text-white transition-colors inline-flex items-center tracking-tight"
+                onClick={triggerPreloader}
+                className="inline-flex items-end group shrink-0"
               >
-                <span>TECKON</span>
-                <svg
-                  viewBox="0 0 16 16"
-                  className="w-[13px] h-[13px] sm:w-[14px] sm:h-[14px] ml-0.5 -mt-2 shrink-0"
-                  fill="none"
-                  aria-label="Registered"
-                >
-                  <circle
-                    cx="8"
-                    cy="8"
-                    r="6.8"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                  />
-                  <path
-                    d="M6 4.5H9.2C10.2 4.5 11 5.2 11 6.1C11 6.9 10.4 7.5 9.7 7.7L11.2 11.5H9.7L8.4 8H7.3V11.5H6V4.5ZM7.3 6.9H9C9.5 6.9 9.8 6.6 9.8 6.2C9.8 5.8 9.5 5.6 9 5.6H7.3V6.9Z"
-                    fill="currentColor"
-                  />
-                </svg>
+                <BrandLogo
+                  variant="yellow"
+                  className="h-9 sm:h-10 w-auto transition-opacity duration-200 group-hover:opacity-90"
+                  sizes="140px"
+                />
+                <span
+                  aria-hidden="true"
+                  className="w-px h-[26px] bg-[#FFBE00]/60 rounded-full shrink-0 mb-[1px] ml-1.5 mr-3"
+                />
+                <div className="flex flex-col justify-end leading-none">
+                  <div className="text-white font-bold text-sm leading-none">
+                    Quality Spares
+                  </div>
+                  <div className="text-white/70 text-xs leading-none mt-[2px]">
+                    Shreeji Hydraulics
+                  </div>
+                </div>
               </Link>
             </div>
             <p className="text-white/70 text-sm leading-relaxed mb-4">
@@ -127,7 +128,7 @@ export default function Footer(): React.JSX.Element {
                   fill
                   sizes="96px"
                   className="object-contain p-2 transition-transform duration-300 hover:scale-105"
-                  loading="eager"
+                  loading="lazy"
                 />
               </div>
               {/* Make in India Badge */}
@@ -138,7 +139,7 @@ export default function Footer(): React.JSX.Element {
                   fill
                   sizes="144px"
                   className="object-contain scale-[1.35] transition-transform duration-300 hover:scale-[1.5]"
-                  loading="eager"
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -195,7 +196,7 @@ export default function Footer(): React.JSX.Element {
                   name: "Breakers & Tippers",
                   href: "/products?category=breakers",
                 },
-                { name: "L&T / JD / L770", href: "/products?category=l770" },
+                { name: "L&T / JD (Tata JD)", href: "/products?category=l770" },
                 {
                   name: "Excavator Parts",
                   href: "/products?category=excavator",
@@ -256,19 +257,29 @@ export default function Footer(): React.JSX.Element {
               </li>
               <li>
                 <a
-                  href="tel:+916351879842"
+                  href={`tel:${COMPANY.phones.mainRaw}`}
                   className="flex items-center gap-2 text-sm text-white/70 hover:text-[#FFBE00] transition-colors"
                 >
-                  <Phone size={14} className="text-[#FFBE00]" /> +91-63518 79842
+                  <Phone size={14} className="text-[#FFBE00] shrink-0" />{" "}
+                  {COMPANY.phones.main} (Office)
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+919426915578"
+                  href={`tel:${COMPANY.phones.jcRaw}`}
                   className="flex items-center gap-2 text-sm text-white/70 hover:text-[#FFBE00] transition-colors"
                 >
-                  <Phone size={14} className="text-[#FFBE00]" /> +91-94269 15578
-                  (Alpesh)
+                  <Phone size={14} className="text-[#FFBE00] shrink-0" />{" "}
+                  {COMPANY.phones.jc} (J.C. Patel)
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${COMPANY.phones.alpeshRaw}`}
+                  className="flex items-center gap-2 text-sm text-white/70 hover:text-[#FFBE00] transition-colors"
+                >
+                  <Phone size={14} className="text-[#FFBE00] shrink-0" />{" "}
+                  {COMPANY.phones.alpesh} (Alpesh Patel)
                 </a>
               </li>
               <li>
