@@ -1,6 +1,6 @@
 # Teckon — Premium Heavy Machinery Hydraulic Spares Portal
 
-Teckon™ (Shreeji Hydraulics, founded in 2000) is a premium, modern B2B/B2C manufacturing showcase portal for heavy machinery hydraulic parts and spares (specializing in JCB, Hitachi, CAT, Terex, Tata JD, and Case components).
+Teckon® (Shreeji Hydraulics, founded in 2000) is a premium, modern B2B/B2C manufacturing showcase portal for heavy machinery hydraulic parts and spares (specializing in JCB, Hitachi, CAT, Terex, Tata JD, and Case components).
 
 Designed with a high-fidelity industrial visual identity (heavy-machinery JCB yellow, dark slate-blue branding) and packed with interactive telemetry tools, dynamic B2B panels, and optimized filtering systems.
 
@@ -12,7 +12,7 @@ Designed with a high-fidelity industrial visual identity (heavy-machinery JCB ye
 - **Library:** [React 19](https://react.dev/)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
 - **Animations:** [Framer Motion](https://www.framer.com/motion/)
-- **Interactive Maps:** `@svg-maps/india` & `topojson-client` (SVG India Map Chart)
+- **Interactive Maps:** `@svg-maps/india` (SVG India Map Chart)
 - **Sliders/Carousel:** `swiper` (Autoplay category & review sliders)
 - **Forms & Validation:** `react-hook-form` & `react-phone-number-input`
 - **Email Delivery:** `resend` (API for RFQ submissions)
@@ -66,7 +66,7 @@ Designed with a high-fidelity industrial visual identity (heavy-machinery JCB ye
 Follow these steps to run the Teckon portal locally on your development machine:
 
 ### 1. Prerequisites
-Ensure you have [Node.js](https://nodejs.org/) (v18.x or later) and `npm` (or `yarn`/`pnpm`/`bun`) installed.
+Ensure you have [Node.js](https://nodejs.org/) (use the Node/npm versions pinned in `package.json` under `volta`) and `npm` installed.
 
 ### 2. Clone the Repository
 ```bash
@@ -106,3 +106,7 @@ To run the ESLint linter check:
 ```bash
 npm run lint
 ```
+
+## Quality checks
+
+Run `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, and `npm run build` after code changes. Type checking regenerates Next.js route definitions, and tests verify the repository’s enforced code rules. The pre-commit hook checks lint, formatting, types, and tests without modifying staged files. Required guidance lives in `AGENTS.md`, `.agents/`, and `project-brain/`; consolidated standards are in `project-brain/standards/engineering.md` and `typescript.md`.

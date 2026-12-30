@@ -5,7 +5,7 @@ Source: extracted from `.agents/` — mirrors real project state.
 ## Core
 | Package | Purpose |
 |---------|---------|
-| `next` | Framework (App Router, RSC, Server Actions) |
+| `next` | Next.js 16.2.9 (App Router, RSC, Server Actions) |
 | `react` / `react-dom` | UI runtime |
 | `typescript` | Type safety |
 
@@ -34,17 +34,21 @@ Source: extracted from `.agents/` — mirrors real project state.
 ## Dev Tooling
 | Package | Purpose |
 |---------|---------|
-| `eslint` + `eslint-config-next` | Linting (`core-web-vitals` + `typescript`) |
+| `eslint` + `eslint-config-next` | Linting (`core-web-vitals` + `typescript` + `@typescript-eslint/no-explicit-any` & `no-unused-vars`) |
 | `prettier` | Formatting (semi, trailingComma: es5, tabWidth: 2, printWidth: 80) |
-| `husky` | Pre-commit hook: `yarn lint` → `yarn format` |
+| `husky` | Pre-commit hook (`.husky/pre-commit`): currently runs `npm run lint` and `npm run format` |
 
-## Husky Note
-Hook uses deprecated v9 syntax — will fail in v10. Lines to remove from `.husky/pre-commit`:
-```
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-```
-Pre-commit hook kills on markdown/JSON files (OOM/timeout) — use `--no-verify` for doc-only commits.
+## Scripts & Quality Checks (`package.json`, `knip.json`, `scripts/`)
+
+- `npm run dev`: `rm -rf .next && next dev`
+- `npm run lint`: `eslint --max-warnings=0` *(PASS — `eslint.config.mjs` ignores vendored `.github/modernize/**`)*
+- `npm run format`: `prettier --write "src/**/*.{ts,tsx}"` *(no `"format:check"` script is currently defined in `package.json`)*
+- `npm run typecheck`: `next typegen && tsc --noEmit --noUnusedLocals --noUnusedParameters`
+- `npm test`: `node --test scripts/*.test.mjs` — runs `scripts/quality-gates.test.mjs` (**known drift as of 2026-12-29: 1 passed, 5 failed** because `eslint.config.mjs` currently does not define `@typescript-eslint/typedef`, `@typescript-eslint/explicit-function-return-type`, `src/types/` placement, `@/` alias, or error-level `@next/next/no-img-element` matching the test assertions)
+- `knip.json`: dead-code config ignoring `sharp` dependency (`"$schema": "https://unpkg.com/knip@5/schema.json"`).
+- `.husky/pre-commit`: currently executes `npm run lint` followed by `npm run format` (mutating source files); does not run `format:check`, `typecheck`, or `test`. Never bypass hooks (`--no-verify`).
+- `resend` sends inquiry mail; `zod` validates server input; phone validation uses `libphonenumber-js/min` (plus `react-phone-number-input/locale/en` for country labels).
+- No dependency was added for compliance enforcement; existing ESLint/TypeScript packages are reused.
 
 ## Font
 - `Outfit` (Google Fonts via Next.js font optimization in `layout.tsx`)
