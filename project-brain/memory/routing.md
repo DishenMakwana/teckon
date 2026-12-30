@@ -8,7 +8,7 @@ Next.js App Router — file-system routing under `src/app/`.
 ## Route Structure
 ```
 src/app/
-├── layout.tsx          # Root layout (Preloader, metadata, fonts)
+├── layout.tsx          # Root layout (metadata, Outfit fonts, env-gated GTM/GA)
 ├── page.tsx            # Home page
 ├── not-found.tsx       # 404 (minimalist Stripe/Vercel style)
 ├── actions/            # Server Actions
@@ -60,3 +60,7 @@ export const metadata: Metadata = {
   description: 'SEO optimized description with keywords.',
 };
 ```
+
+## Current feature boundaries
+
+`events/page.tsx` renders `EventsClient` from the events feature folder; its layout owns metadata. `not-found.tsx` renders `NotFoundClient` and exports server metadata. `error.tsx` remains a framework-required Client Component. Product/blog route exports keep `unstable_instant = false` narrowly inferred rather than widened to `boolean`.

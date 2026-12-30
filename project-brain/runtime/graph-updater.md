@@ -33,6 +33,7 @@ Doc-only changes (markdown, JSON, config) do not require a graph update.
 2. If yes, trigger incremental update via MCP: `build_or_update_graph_tool` with `full_rebuild: false`
 3. Note in task history: `Graph Updated: yes`
 4. If graph was built on a different branch, flag it but still update
+5. Verify newly added components appear in the graph. Current tool discovery omits untracked files; use an isolated temporary Git index/object directory when a pre-commit snapshot must include them, then discard it. Never alter the user’s real staging area or hand-edit graph records.
 
 ---
 

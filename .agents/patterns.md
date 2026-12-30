@@ -6,8 +6,8 @@ This document captures recurring patterns in this codebase. Agents and developer
 
 ## 1. Client vs. Server Components
 - **Rule:** By default, all pages and components in `src/app/` are React Server Components (RSC) to maximize performance and SEO.
-- **Page Folder Structure Rule:** Page folders under `src/app/` must contain *only* Next.js routing and layout files (e.g. `page.tsx`, `layout.tsx`, `not-found.tsx`, `loading.tsx`, `error.tsx`). 
-- **Component File Location Rule:** All interactive, client, or custom components (e.g., `ProductsClient.tsx`, `TermsClient.tsx`, `PrivacyPolicyClient.tsx`) must be placed in a separate feature subfolder inside the `src/components/` directory (e.g. `src/components/products/`, `src/components/privacy-policy/`), never directly inside `src/app/`. Import them using the `@/components/` absolute path alias.
+- **Page Folder Structure Rule:** Route folders under `src/app/` contain Next.js routing, metadata, and layout files. The existing `src/app/actions/` folder owns Server Actions. Framework-required client boundaries such as `error.tsx` stay in their convention location.
+- **Component File Location Rule:** Put feature client UI in `src/components/<feature>/`; keep route wrappers server rendered. `EventsClient` and `NotFoundClient` follow this boundary. Import components using `@/components/`. Small shared client wrappers such as `HoverCard` may receive server-rendered children.
 - Keep Client Components as small and nested as possible to maximize server rendering.
 
 ---
@@ -68,7 +68,7 @@ This document captures recurring patterns in this codebase. Agents and developer
 
 ## 6. Prettier Formatting (MUST FOLLOW)
 
-**Config:** [`.prettierrc`](file:///Users/dishen/Downloads/teckon/.prettierrc)
+**Config:** `.prettierrc`
 
 All code written to `src/**/*.{ts,tsx}` files **must** comply with these rules at write-time:
 
@@ -77,9 +77,9 @@ All code written to `src/**/*.{ts,tsx}` files **must** comply with these rules a
 | `semi`           | `true`  | Always end statements with a semicolon.                    |
 | `trailingComma`  | `"es5"` | Add trailing commas in objects, arrays, and function params where ES5 allows. |
 | `tabWidth`       | `2`     | Indent with **2 spaces**, never tabs.                      |
-| `printWidth`     | `80`    | Wrap lines at **80 characters**. Break JSX props, long strings, and ternaries before hitting this limit. |
+| `printWidth`     | `80`    | Use Prettier’s **80-column target**. It is not a hard limit for long strings or JSX attributes. |
 
-### Key implications of `printWidth: 80`
+### Formatting guidance
 - **JSX attributes:** If a JSX element has multiple props that exceed 80 chars on one line, break each prop onto its own line:
   ```tsx
   // ✅ Correct — each prop on its own line
@@ -91,7 +91,7 @@ All code written to `src/**/*.{ts,tsx}` files **must** comply with these rules a
   // ❌ Wrong — exceeds 80 chars on one line
   <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200/60 rounded-lg px-3 py-2" onClick={handleClick}>
   ```
-- **String literals / template strings:** Break long strings before the 80-char mark.
+- **String literals / template strings:** Keep their content intact; let Prettier choose safe wrapping.
 - **Ternary expressions:** Multi-line ternaries are preferred when the single-line form would exceed 80 chars.
 - **Import statements:** If a single import has many named exports, Prettier will wrap them across lines.
 
@@ -99,36 +99,38 @@ All code written to `src/**/*.{ts,tsx}` files **must** comply with these rules a
 
 ## 7. ESLint Rules
 
-**Config:** [`eslint.config.mjs`](file:///Users/dishen/Downloads/teckon/eslint.config.mjs) (flat config format)
+**Config:** `eslint.config.mjs` (flat config format)
 
 - Extends **`eslint-config-next/core-web-vitals`** and **`eslint-config-next/typescript`**.
-- All rules from Next.js recommended + TypeScript strict are enforced.
+- **Live config note (verified 2026-12-29):** `eslint.config.mjs` currently enforces `@typescript-eslint/no-explicit-any: "error"` and `@typescript-eslint/no-unused-vars` (plus 5 `"off"` overrides). It does **not** yet include custom `@typescript-eslint/typedef`, `@typescript-eslint/explicit-function-return-type`, `src/types/` placement, or `@/` alias rules — `npm test` (`scripts/quality-gates.test.mjs`) therefore currently fails 5/6 assertions. Run `npm run typecheck` for fresh Next.js route types and strict TypeScript checks.
 - **Key rules to remember:**
   - No unused variables or imports.
   - React hooks rules (exhaustive deps, rules of hooks).
   - No `<img>` — use `next/image` (`<Image>`).
-  - No `<a>` for internal links — use `next/link` (`<Link>`).
+  - Use `next/link` for app navigation. Native anchors are allowed for external URLs, phone/email links, and resource documents such as `/sitemap.xml`. Never nest links.
   - Properly escape entities in JSX (use `&amp;` not `&`, `{" "}` for spaces).
-  - No `any` type unless absolutely necessary.
+  - No explicit `any`; use a specific domain type or `unknown` and narrow it.
 
 ---
 
 ## 8. Husky Pre-Commit Pipeline
 
-**Hook:** [`.husky/pre-commit`](file:///Users/dishen/Downloads/teckon/.husky/pre-commit)
+**Hook:** `.husky/pre-commit`
 
 Every `git commit` triggers this pipeline **before** the commit is accepted:
 
 ```
-Step 1 → npm run lint    (runs: eslint)
+Step 1 → npm run lint    (runs: eslint --max-warnings=0)
 Step 2 → npm run format  (runs: prettier --write "src/**/*.{ts,tsx}")
 ```
 
+*(Verified 2026-12-29: `package.json` does not define `format:check`, and `.husky/pre-commit` does not yet invoke `typecheck` or `npm test`.)*
+
 ### What this means for agents writing code:
 1. **Write ESLint-clean code on the first pass.** If `npm run lint` fails, the commit is rejected.
-2. **Follow Prettier rules when writing code.** Although `npm run format` auto-fixes formatting, writing pre-formatted code avoids unnecessary diffs and reformatting noise during commit.
+2. **Follow Prettier rules when writing code.** Although `npm run format` auto-formats `src/**/*.{ts,tsx}` on commit, writing pre-formatted code avoids unintended diffs.
 3. **Never skip or disable these hooks.** They are the project's quality gate.
-4. **Test before committing** — if unsure, run `npm run lint` and `npm run format` manually before `git commit` to catch issues early.
+4. **Test before committing** — run `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, and `npm run build` manually as applicable.
 
 ---
 
@@ -143,12 +145,8 @@ Step 2 → npm run format  (runs: prettier --write "src/**/*.{ts,tsx}")
 
 ---
 
-## 10. Strict TypeScript Type Safety & Cleanliness
+## 10. TypeScript ownership and quality gates
 
-- **Rule:** Every variable, function argument, and function return type must be strictly and explicitly typed.
-- **Rules to observe:**
-  - Explicit return type annotation on all components (`: React.JSX.Element` or `: Promise<React.JSX.Element>`).
-  - Explicit return types on all functions and async methods (`: void`, `: Promise<void>`, etc.).
-  - Explicit parameter types on all callbacks, event handlers, and lambdas.
-  - Avoid `any` completely. Use specific types or `unknown` (e.g. `Record<string, unknown>`).
-  - No unused imports or variables. Always compile with `--noUnusedLocals --noUnusedParameters` to verify cleanliness.
+`project-brain/standards/typescript.md` is the single authority for typing rules. Explicit function arguments/returns and object/array declarations are required by policy. Deterministic primitive inference and generic hook/destructuring inference are allowed. Domain interfaces/type aliases live in `src/types/` and use named exports and `@/types/` imports.
+
+**Live enforcement drift (verified 2026-12-29):** `eslint.config.mjs` currently enforces `no-explicit-any` and `no-unused-vars` alongside Next.js presets, not the custom annotation/placement/alias rules asserted by `scripts/quality-gates.test.mjs` (`npm test` currently reports `1 passed, 5 failed`). `npm run typecheck` regenerates Next.js route definitions before compiling. Do not bypass hooks.

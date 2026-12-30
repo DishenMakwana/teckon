@@ -10,17 +10,18 @@ Runs in two sequential phases: Static Validation, then AI Review + Scoring.
 Run before consuming AI review tokens. If any step fails, return to Execution immediately.
 
 ```text
-Step 1: yarn run lint     (ESLint — must pass with 0 errors)
-Step 2: yarn run format   (Prettier — auto-fixes, verify no diff)
-Step 3: npm run build     (Next.js build — must complete with 0 errors)
+Step 1: npm run lint       (ESLint — zero errors/warnings)
+Step 2: npm run format     (Prettier — inspect resulting diff)
+Step 3: npm run typecheck  (fresh route definitions + strict TypeScript)
+Step 4: npm test           (quality-gate regression checks)
+Step 5: npm run build      (production build — zero errors)
 ```
 
 If lint fails → fix linting errors → re-run from Step 1.
 If build fails → fix build errors → re-run from Step 1.
-AI Review is skipped until all three pass.
+AI Review is skipped until all required checks pass.
 
-**Note on pre-commit hook:** Husky runs `npm run lint` + `npm run format` on commit.
-For doc-only commits (markdown, JSON), use `--no-verify` (lint irrelevant).
+**Pre-commit hook (live state verified 2026-12-29):** `.husky/pre-commit` currently runs `npm run lint` and `npm run format` (it mutates `src/**/*.{ts,tsx}` and does not run `format:check`, `typecheck`, or `test`; `package.json` has no `format:check` script). Run `npm run typecheck`, `npm test`, and `npm run build` manually as required. Never bypass hooks, including for documentation-only commits.
 
 ---
 
@@ -40,7 +41,7 @@ Evaluate across these dimensions:
 | Scalability | No hardcoded values that will break at scale |
 | Regression Risk | No broken imports, props, or type signatures |
 
-Reference `project-brain/standards/` files for domain-specific rules (if populated).
+Review against `standards/typescript.md` and `standards/engineering.md`. Check framework/data boundaries, maintainable ownership, input validation/escaping, accessible interactions, dependencies, and the affected failure paths. Separate self-assessed confidence from measured checks.
 
 ---
 
