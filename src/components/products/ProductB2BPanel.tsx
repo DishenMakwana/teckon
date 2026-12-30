@@ -133,7 +133,7 @@ export default function ProductB2BPanel({
                       required
                       value={fullName}
                       onChange={(
-                        e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
+                        e: React.ChangeEvent<HTMLInputElement>
                       ): void => {
                         setFullName(e.target.value);
                         if (attemptedSubmit) setValidationError(null);
@@ -156,7 +156,7 @@ export default function ProductB2BPanel({
                       required
                       value={contactInfo}
                       onChange={(
-                        e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
+                        e: React.ChangeEvent<HTMLInputElement>
                       ): void => {
                         setContactInfo(e.target.value);
                         if (attemptedSubmit) setValidationError(null);

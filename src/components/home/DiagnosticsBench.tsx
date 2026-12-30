@@ -358,9 +358,9 @@ export default function DiagnosticsBench(): React.JSX.Element {
                     max="200"
                     value={isCustom ? customBore : values.bore}
                     disabled={!isCustom}
-                    onChange={(
-                      e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-                    ): void => handleBoreChange(parseInt(e.target.value))}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>): void =>
+                      handleBoreChange(parseInt(e.target.value))
+                    }
                     className="w-full h-1.5 rounded-lg appearance-none cursor-pointer outline-none transition-all duration-150 focus:ring-1 focus:ring-[#FFBE00] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#FFBE00] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#0B0F19] [&::-webkit-slider-thumb]:shadow-[0_0_8px_#FFBE00] [&::-webkit-slider-thumb]:transition-all [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#FFBE00] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#0B0F19] [&::-moz-range-thumb]:shadow-[0_0_8px_#FFBE00] [&::-moz-range-thumb]:border-none [&::-moz-range-thumb]:transition-all disabled:opacity-40"
                     style={{
                       background: `linear-gradient(to right, #FFBE00 0%, #FFBE00 ${getPercent(isCustom ? customBore : values.bore, 40, 200)}%, rgba(255, 255, 255, 0.1) ${getPercent(isCustom ? customBore : values.bore, 40, 200)}%, rgba(255, 255, 255, 0.1) 100%)`,
@@ -389,9 +389,9 @@ export default function DiagnosticsBench(): React.JSX.Element {
                     max={isCustom ? customBore - 10 : values.bore - 10}
                     value={isCustom ? customRod : values.rod}
                     disabled={!isCustom}
-                    onChange={(
-                      e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-                    ): void => handleRodChange(parseInt(e.target.value))}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>): void =>
+                      handleRodChange(parseInt(e.target.value))
+                    }
                     className="w-full h-1.5 rounded-lg appearance-none cursor-pointer outline-none transition-all duration-150 focus:ring-1 focus:ring-[#FFBE00] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#FFBE00] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#0B0F19] [&::-webkit-slider-thumb]:shadow-[0_0_8px_#FFBE00] [&::-webkit-slider-thumb]:transition-all [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#FFBE00] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#0B0F19] [&::-moz-range-thumb]:shadow-[0_0_8px_#FFBE00] [&::-moz-range-thumb]:border-none [&::-moz-range-thumb]:transition-all disabled:opacity-40"
                     style={{
                       background: `linear-gradient(to right, #FFBE00 0%, #FFBE00 ${getPercent(isCustom ? customRod : values.rod, 20, isCustom ? customBore - 10 : values.bore - 10)}%, rgba(255, 255, 255, 0.1) ${getPercent(isCustom ? customRod : values.rod, 20, isCustom ? customBore - 10 : values.bore - 10)}%, rgba(255, 255, 255, 0.1) 100%)`,
@@ -420,9 +420,9 @@ export default function DiagnosticsBench(): React.JSX.Element {
                     max="2000"
                     value={isCustom ? customStroke : values.stroke}
                     disabled={!isCustom}
-                    onChange={(
-                      e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-                    ): void => setCustomStroke(parseInt(e.target.value))}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>): void =>
+                      setCustomStroke(parseInt(e.target.value))
+                    }
                     className="w-full h-1.5 rounded-lg appearance-none cursor-pointer outline-none transition-all duration-150 focus:ring-1 focus:ring-[#FFBE00] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#FFBE00] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#0B0F19] [&::-webkit-slider-thumb]:shadow-[0_0_8px_#FFBE00] [&::-webkit-slider-thumb]:transition-all [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#FFBE00] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#0B0F19] [&::-moz-range-thumb]:shadow-[0_0_8px_#FFBE00] [&::-moz-range-thumb]:border-none [&::-moz-range-thumb]:transition-all disabled:opacity-40"
                     style={{
                       background: `linear-gradient(to right, #FFBE00 0%, #FFBE00 ${getPercent(isCustom ? customStroke : values.stroke, 100, 2000)}%, rgba(255, 255, 255, 0.1) ${getPercent(isCustom ? customStroke : values.stroke, 100, 2000)}%, rgba(255, 255, 255, 0.1) 100%)`,
@@ -453,9 +453,9 @@ export default function DiagnosticsBench(): React.JSX.Element {
                     max="400"
                     value={isCustom ? customPressure : values.pressure}
                     disabled={!isCustom}
-                    onChange={(
-                      e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-                    ): void => setCustomPressure(parseInt(e.target.value))}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>): void =>
+                      setCustomPressure(parseInt(e.target.value))
+                    }
                     className="w-full h-1.5 rounded-lg appearance-none cursor-pointer outline-none transition-all duration-150 focus:ring-1 focus:ring-[#FFBE00] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#FFBE00] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#0B0F19] [&::-webkit-slider-thumb]:shadow-[0_0_8px_#FFBE00] [&::-webkit-slider-thumb]:transition-all [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#FFBE00] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#0B0F19] [&::-moz-range-thumb]:shadow-[0_0_8px_#FFBE00] [&::-moz-range-thumb]:border-none [&::-moz-range-thumb]:transition-all disabled:opacity-40"
                     style={{
                       background: `linear-gradient(to right, #FFBE00 0%, #FFBE00 ${getPercent(isCustom ? customPressure : values.pressure, 50, 400)}%, rgba(255, 255, 255, 0.1) ${getPercent(isCustom ? customPressure : values.pressure, 50, 400)}%, rgba(255, 255, 255, 0.1) 100%)`,
@@ -486,9 +486,9 @@ export default function DiagnosticsBench(): React.JSX.Element {
                     max="200"
                     value={isCustom ? customFlow : values.flow}
                     disabled={!isCustom}
-                    onChange={(
-                      e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-                    ): void => setCustomFlow(parseInt(e.target.value))}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>): void =>
+                      setCustomFlow(parseInt(e.target.value))
+                    }
                     className="w-full h-1.5 rounded-lg appearance-none cursor-pointer outline-none transition-all duration-150 focus:ring-1 focus:ring-[#FFBE00] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#FFBE00] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#0B0F19] [&::-webkit-slider-thumb]:shadow-[0_0_8px_#FFBE00] [&::-webkit-slider-thumb]:transition-all [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#FFBE00] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-[#0B0F19] [&::-moz-range-thumb]:shadow-[0_0_8px_#FFBE00] [&::-moz-range-thumb]:border-none [&::-moz-range-thumb]:transition-all disabled:opacity-40"
                     style={{
                       background: `linear-gradient(to right, #FFBE00 0%, #FFBE00 ${getPercent(isCustom ? customFlow : values.flow, 20, 200)}%, rgba(255, 255, 255, 0.1) ${getPercent(isCustom ? customFlow : values.flow, 20, 200)}%, rgba(255, 255, 255, 0.1) 100%)`,
@@ -1268,9 +1268,9 @@ export default function DiagnosticsBench(): React.JSX.Element {
                     max="100"
                     value={(extension * 100).toFixed(0)}
                     disabled={isSimulating}
-                    onChange={(
-                      e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-                    ): void => setExtension(parseFloat(e.target.value) / 100)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>): void =>
+                      setExtension(parseFloat(e.target.value) / 100)
+                    }
                     className="flex-1 h-1 rounded-lg appearance-none cursor-pointer outline-none transition-all duration-150 disabled:opacity-30 disabled:cursor-not-allowed"
                     style={{
                       background: `linear-gradient(to right, #10B981 0%, #10B981 ${(extension * 100).toFixed(0)}%, rgba(255, 255, 255, 0.1) ${(extension * 100).toFixed(0)}%, rgba(255, 255, 255, 0.1) 100%)`,

@@ -78,6 +78,15 @@ export default function ContactClient(): React.JSX.Element {
   const [currentTime, setCurrentTime] = useState<Date | null>(null);
 
   const [selectedIso, setSelectedIso] = useState<Country>("IN");
+  const [submitCount, setSubmitCount] = useState<number>(0);
+
+  useEffect((): (() => void) | undefined => {
+    if (!submitted) return;
+    const timer = setTimeout((): void => {
+      setSubmitted(false);
+    }, 5000);
+    return (): void => clearTimeout(timer);
+  }, [submitted, submitCount]);
 
   useEffect((): (() => void) => {
     const initTimer = setTimeout((): void => {
@@ -128,6 +137,7 @@ export default function ContactClient(): React.JSX.Element {
       const result = await sendInquiryAction(combinedData);
       if (result.success) {
         setSubmitted(true);
+        setSubmitCount((c: number): number => c + 1);
         setSelectedIso("IN");
         reset({
           fullName: "",
@@ -139,7 +149,6 @@ export default function ContactClient(): React.JSX.Element {
           subject: "",
           message: "",
         });
-        setTimeout((): void => setSubmitted(false), 5000);
       } else {
         // Map technical/backend errors to user-friendly messages
         if (
@@ -368,10 +377,7 @@ export default function ContactClient(): React.JSX.Element {
                     <select
                       value={selectedIso}
                       onChange={(
-                        e: React.ChangeEvent<
-                          HTMLSelectElement,
-                          HTMLSelectElement
-                        >
+                        e: React.ChangeEvent<HTMLSelectElement>
                       ): void => {
                         const iso = e.target.value as Country;
                         const matched = allCountries.find(

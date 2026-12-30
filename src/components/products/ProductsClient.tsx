@@ -117,6 +117,7 @@ function ProductsContent(): React.JSX.Element {
             alt="Warehouse shelves organized with heavy machinery hydraulic spare parts"
             fill
             sizes="100vw"
+            priority
             className="object-cover"
           />
         </div>
@@ -149,9 +150,7 @@ function ProductsContent(): React.JSX.Element {
                   type="text"
                   placeholder="Search catalog..."
                   value={searchVal}
-                  onChange={(
-                    e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-                  ): void => {
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>): void => {
                     const val = e.target.value;
                     setSearchVal(val);
                     handleSearch(val);

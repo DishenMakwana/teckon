@@ -139,6 +139,7 @@ export default function PrivacyPolicyClient(): React.JSX.Element {
             alt="Engineering blueprint showing technical details of hydraulic cylinder parts assembly"
             fill
             sizes="100vw"
+            priority
             className="object-cover"
           />
         </div>
@@ -175,9 +176,9 @@ export default function PrivacyPolicyClient(): React.JSX.Element {
                     type="text"
                     placeholder="Search keywords..."
                     value={searchQuery}
-                    onChange={(
-                      e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-                    ): void => setSearchQuery(e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>): void =>
+                      setSearchQuery(e.target.value)
+                    }
                     className="w-full pl-4 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#FFBE00] focus:border-[#FFBE00] focus:bg-white transition-all font-semibold"
                   />
                   {searchQuery && (

@@ -24,7 +24,7 @@ export default function Preloader(): React.JSX.Element | null {
   const [runId, setRunId] = useState<number>(0);
 
   const prevPathnameRef = useRef<string>(pathname);
-  const lastTriggerAtRef = useRef<number>(0);
+  const pendingLogoNavRef = useRef<boolean>(false);
   const exitTimerRef = useRef<number | null>(null);
   const hideTimerRef = useRef<number | null>(null);
 
@@ -74,7 +74,7 @@ export default function Preloader(): React.JSX.Element | null {
     setPhase("exiting");
     hideTimerRef.current = window.setTimeout((): void => {
       setPhase("hidden");
-    }, 180);
+    }, PRELOADER_EXIT_MS);
   }, [clearTimers]);
 
   // Initial mount playback (covers fresh load, browser refresh, and hard refresh)
@@ -91,7 +91,7 @@ export default function Preloader(): React.JSX.Element | null {
   // Replay whenever a brand logo triggers the custom replay event
   useEffect((): (() => void) => {
     const onReplay = (): void => {
-      lastTriggerAtRef.current = Date.now();
+      pendingLogoNavRef.current = window.location.pathname !== "/";
       startRun(true);
     };
     window.addEventListener(PRELOADER_REPLAY_EVENT, onReplay);
@@ -104,8 +104,11 @@ export default function Preloader(): React.JSX.Element | null {
     if (prevPathnameRef.current === pathname) return;
     prevPathnameRef.current = pathname;
 
-    // Avoid restarting twice if a brand-logo click just fired playback before pathname settled
-    if (Date.now() - lastTriggerAtRef.current < 450) return;
+    // Avoid restarting twice if a brand-logo click already started playback for this "/" navigation
+    if (pendingLogoNavRef.current) {
+      pendingLogoNavRef.current = false;
+      if (pathname === "/") return;
+    }
 
     const handle: number = window.setTimeout((): void => {
       startRun(true);
@@ -116,7 +119,10 @@ export default function Preloader(): React.JSX.Element | null {
   // Keep <html> tagged while playing so header stays hidden and page scroll is locked
   useEffect((): (() => void) => {
     const root: HTMLElement = document.documentElement;
-    if (phase === "playing") {
+    const isSkipped: boolean =
+      shouldAlwaysSkipPreloader() ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (phase === "playing" && !isSkipped) {
       root.setAttribute("data-preloader-active", "1");
     } else {
       root.removeAttribute("data-preloader-active");

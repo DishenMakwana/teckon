@@ -5,9 +5,9 @@ import { motion, Variants } from "framer-motion";
 import { Home, Wrench, Phone } from "lucide-react";
 
 export default function NotFoundClient(): React.JSX.Element {
-  // Stagger animation container
+  // Stagger animation container (keep content visible at opacity: 1 for SSR/no-JS fallback)
   const containerVariants: Variants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
@@ -17,7 +17,7 @@ export default function NotFoundClient(): React.JSX.Element {
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 15 },
+    hidden: { opacity: 1, y: 15 },
     visible: {
       opacity: 1,
       y: 0,
@@ -30,7 +30,7 @@ export default function NotFoundClient(): React.JSX.Element {
   };
 
   const blockVariants: Variants = {
-    hidden: { opacity: 0, scale: 0.8, rotate: -5 },
+    hidden: { opacity: 1, scale: 0.88, rotate: -5 },
     visible: {
       opacity: 1,
       scale: 1,

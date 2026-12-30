@@ -64,7 +64,7 @@ export default function EventsClient({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.5, ease: "easeOut" }}
-                    className={`flex flex-col md:flex-row gap-8 items-stretch relative ${
+                    className={`group/row flex flex-col md:flex-row gap-8 items-stretch relative ${
                       i % 2 === 0 ? "" : "md:flex-row-reverse"
                     }`}
                   >
@@ -105,7 +105,7 @@ export default function EventsClient({
 
                     {/* Center Year Badge (Hidden on mobile) */}
                     <div className="hidden md:flex md:w-[8%] items-center justify-center z-10 shrink-0">
-                      <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200/60 text-[#111111] flex flex-col items-center justify-center shadow-sm group-hover:border-[#FFBE00]/30 transition-colors">
+                      <div className="w-16 h-16 rounded-2xl bg-white border border-gray-200/60 text-[#111111] flex flex-col items-center justify-center shadow-sm group-hover/row:border-[#FFBE00]/30 transition-colors">
                         <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest font-black leading-none">
                           Year
                         </span>

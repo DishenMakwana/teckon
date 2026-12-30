@@ -142,9 +142,7 @@ function BlogListContent({ posts }: BlogListProps): React.JSX.Element {
             type="text"
             placeholder="Search articles..."
             value={searchVal}
-            onChange={(
-              e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>
-            ): void => {
+            onChange={(e: React.ChangeEvent<HTMLInputElement>): void => {
               const val = e.target.value;
               setSearchVal(val);
               handleSearch(val);
