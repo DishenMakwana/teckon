@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import SafeImage from "@/components/ui/SafeImage";
 import BreadcrumbBar from "@/components/ui/BreadcrumbBar";
-import { COMPANY } from "@/lib/company";
+import { COMPANY, buildTelUrl, buildWhatsAppUrl } from "@/lib/company";
 import {
   getBlogPostBySlug,
   getBlogPosts,
@@ -148,6 +148,7 @@ export default async function BlogPostPage({
               alt={post.title}
               fill
               sizes="100vw"
+              loading="eager"
               className="object-cover"
             />
           </ViewTransition>
@@ -284,25 +285,25 @@ export default async function BlogPostPage({
                 </h3>
                 <div className="flex flex-col gap-3 text-xs font-semibold">
                   <a
-                    href="tel:+916351879842"
+                    href={buildTelUrl()}
                     className="flex items-center gap-2.5 text-teckon-blue hover:text-[#FF6B35] transition-colors"
                   >
                     <span className="p-1.5 bg-slate-200/50 rounded-lg text-slate-600">
                       <Phone className="h-3.5 w-3.5" />
                     </span>
-                    <span>+91-63518 79842</span>
+                    <span>{COMPANY.phones.main}</span>
                   </a>
                   <a
-                    href="mailto:shreejihyd4008@gmail.com"
+                    href={`mailto:${COMPANY.email}`}
                     className="flex items-center gap-2.5 text-teckon-blue hover:text-[#FF6B35] transition-colors break-all"
                   >
                     <span className="p-1.5 bg-slate-200/50 rounded-lg text-slate-600">
                       <Mail className="h-3.5 w-3.5" />
                     </span>
-                    <span>shreejihyd4008@gmail.com</span>
+                    <span>{COMPANY.email}</span>
                   </a>
                   <a
-                    href="https://wa.me/919426915578"
+                    href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2.5 text-emerald-600 hover:text-emerald-700 transition-colors"

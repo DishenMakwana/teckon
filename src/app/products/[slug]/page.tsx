@@ -16,6 +16,7 @@ import { SlugPageProps } from "@/types/page";
 import { buildDisplaySpecs } from "@/lib/utils";
 import ProductImageViewer from "@/components/products/ProductImageViewer";
 import ProductB2BPanel from "@/components/products/ProductB2BPanel";
+import CopyRefButton from "@/components/products/CopyRefButton";
 import {
   ArrowRight,
   RotateCw,
@@ -27,45 +28,41 @@ import {
 } from "lucide-react";
 
 /**
- * Builds Product JSON-LD structured data for a product detail page.
+ * Builds factual Product JSON-LD structured data for a quote-based catalogue item.
  *
- * Structured data is included in the server-rendered HTML so search engines
- * and AI crawlers can extract product details (name, SKU, availability)
- * without executing JavaScript.
+ * Avoids emitting unverified `InStock` Offers, prices, or claiming Teckon
+ * manufactures every OEM-referenced third-party replacement part.
  */
 function buildProductSchema(
   slug: string,
   product: Product
 ): Record<string, unknown> {
-  return {
+  const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.description,
     sku: product.model,
-    mpn: product.ref,
-    brand: {
-      "@type": "Brand",
-      name: COMPANY.brand,
-    },
-    manufacturer: {
-      "@type": "Organization",
-      name: COMPANY.name,
-      url: COMPANY.url,
-    },
+    category: product.categoryLabel,
+    url: `${COMPANY.url}/products/${slug}`,
     image: `${COMPANY.url}${product.image}`,
-    offers: {
-      "@type": "Offer",
-      url: `${COMPANY.url}/products/${slug}`,
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: {
-        "@type": "Organization",
-        name: COMPANY.name,
+    additionalProperty: [
+      {
+        "@type": "PropertyValue",
+        name: "OEM Reference",
+        value: product.ref,
       },
-    },
+    ],
   };
+
+  if (product.weight) {
+    schema.weight = {
+      "@type": "QuantitativeValue",
+      name: product.weight,
+    };
+  }
+
+  return schema;
 }
 
 export async function generateMetadata({
@@ -139,10 +136,10 @@ export default async function ProductDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
-      {/* Premium Header */}
+      {/* Compact Header — keeps product ID and actions closer to the opening viewport */}
       <section
         id="product-hero"
-        className="bg-teckon-dark-blue py-20 relative overflow-hidden"
+        className="bg-teckon-dark-blue py-7 sm:py-10 relative overflow-hidden"
       >
         {/* Decorative Grid & Blur */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none opacity-40" />
@@ -156,7 +153,7 @@ export default async function ProductDetailPage({
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/90 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19] via-[#0B0F19]/92 to-[#0B0F19]/75" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BreadcrumbBar
@@ -165,18 +162,36 @@ export default async function ProductDetailPage({
               { label: product.name },
             ]}
           />
-          <h1 className="text-4xl sm:text-5xl font-black text-white mt-6 mb-4 leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-black text-white mt-3 sm:mt-4 mb-3 leading-tight">
             {product.name}
           </h1>
-          <div className="inline-flex items-center gap-2 bg-[#FFBE00]/10 border border-[#FFBE00]/20 rounded-full px-3 py-1 text-xs font-bold text-[#FFBE00]">
-            <Layers className="w-3.5 h-3.5 text-[#FFBE00] shrink-0" />
-            <span>{product.categoryLabel}</span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex items-center gap-2 bg-[#FFBE00]/10 border border-[#FFBE00]/20 rounded-full px-3 py-1 text-xs font-bold text-[#FFBE00]">
+              <Layers className="w-3.5 h-3.5 text-[#FFBE00] shrink-0" />
+              <span>{product.categoryLabel}</span>
+            </div>
+            {product.stockStatus === "limited" ? (
+              <div className="inline-flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/30 rounded-full px-3 py-1 text-xs font-bold text-amber-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                <span>Limited Stock · Confirm Before Order</span>
+              </div>
+            ) : product.stockStatus === "out-of-stock" ? (
+              <div className="inline-flex items-center gap-1.5 bg-red-500/15 border border-red-400/30 rounded-full px-3 py-1 text-xs font-bold text-red-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+                <span>Out of Stock</span>
+              </div>
+            ) : (
+              <div className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-xs font-semibold text-slate-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0" />
+                <span>Confirm Availability</span>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* Main Details Body */}
-      <section id="details" className="py-16 bg-white relative">
+      <section id="details" className="py-8 sm:py-12 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Column: Interactive Image Viewer & Blueprint Grid (lg:col-span-5) */}
@@ -216,13 +231,13 @@ export default async function ProductDetailPage({
                   {/* Grid overlay */}
                   <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:10px_10px] pointer-events-none" />
                   <div className="relative z-10 text-[#FFBE00] mb-2">
-                    <Wrench className="w-6 h-6 text-[#FFBE00]" />
+                    <Shield className="w-6 h-6 text-[#FFBE00]" />
                   </div>
-                  <div className="relative z-10 text-[9px] font-mono font-bold text-white/50 tracking-wider uppercase mb-1">
-                    CAD Blueprint
+                  <div className="relative z-10 text-[9px] font-mono font-bold text-white/60 tracking-wider uppercase mb-1">
+                    Fitment Check
                   </div>
-                  <div className="relative z-10 text-[10px] font-bold text-white/80 leading-none">
-                    ISO Standard Fit
+                  <div className="relative z-10 text-[10px] font-bold text-white/90 leading-snug">
+                    Spec Sheet on Request
                   </div>
                 </div>
               </div>
@@ -232,13 +247,26 @@ export default async function ProductDetailPage({
             <div className="lg:col-span-7 space-y-8">
               {/* Product Description */}
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400 bg-slate-50 border border-slate-100 rounded-xl px-4 py-2 w-fit">
-                  <span className="font-bold text-[#FF6B35]">
-                    Model: {product.model}
-                  </span>
-                  <span>|</span>
-                  <span className="font-medium">OEM Ref: {product.ref}</span>
+                <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono tabular-nums text-slate-700 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5 w-full sm:w-fit">
+                  <div className="inline-flex items-center gap-1.5">
+                    <span className="font-bold text-[#D03E0B]">
+                      SKU: {product.model}
+                    </span>
+                    <CopyRefButton value={product.model} label="SKU" />
+                  </div>
+                  <span className="hidden sm:inline text-slate-300">|</span>
+                  <div className="inline-flex items-center gap-1.5">
+                    <span className="font-semibold text-slate-700">
+                      OEM Ref: {product.ref}
+                    </span>
+                    <CopyRefButton value={product.ref} label="OEM Reference" />
+                  </div>
                 </div>
+                <p className="text-[11px] text-slate-500 leading-relaxed">
+                  OEM references are used for identification and cross-reference
+                  only. Confirm exact machine model and serial compatibility
+                  with our sales team before ordering.
+                </p>
                 <p className="text-slate-600 leading-relaxed text-lg font-medium">
                   {product.description}
                 </p>

@@ -4,6 +4,7 @@ import {
   FieldWeights,
   ScoredProductItem,
   ProductFields,
+  ProductSearchResult,
 } from "@/types/product-search";
 
 // Helper to compute Levenshtein distance between two strings
@@ -47,7 +48,35 @@ function tokenize(text: string): string[] {
     .filter(Boolean);
 }
 
-// Score a single query term against a target word
+/**
+ * Normalizes a part identifier for lookup only:
+ * lowercases, strips optional display prefixes (REF-, OEM-, SKU-),
+ * and removes separators (slashes, hyphens, spaces, punctuation).
+ */
+function normalizeIdentifier(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/^(ref|oem|sku)[\s:/-]+/i, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * Returns true when a query looks like a part number / SKU / OEM reference
+ * (contains digits or starts with an explicit ref/sku prefix).
+ * Note: short machine descriptors with words + spaces like "jcb 3dx pump"
+ * are handled via text search unless they match an identifier exactly.
+ */
+function isCodeLikeQuery(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
+  if (/^(ref|oem|sku)[\s:/-]/i.test(trimmed)) return true;
+  if (/\s/.test(trimmed)) return false;
+  return /\d/.test(trimmed);
+}
+
+// Score a single query term against a target word.
+// Fuzzy Levenshtein tolerance is strictly limited to alphabetic words (never numeric codes).
 function scoreTermAgainstWord(term: string, word: string): TermMatchResult {
   if (term === word) {
     return { score: 1.0, matched: true };
@@ -59,11 +88,11 @@ function scoreTermAgainstWord(term: string, word: string): TermMatchResult {
     return { score: 0.6 * (term.length / word.length), matched: true };
   }
 
-  // Fuzzy matching for terms of length >= 3
-  if (term.length >= 3) {
+  // Fuzzy matching only for alphabetic-only terms of length >= 4 (prevents noisy numeric matches)
+  const isAlphaOnly = /^[a-z]+$/.test(term) && /^[a-z]+$/.test(word);
+  if (isAlphaOnly && term.length >= 4) {
     const distance: number = getLevenshteinDistance(term, word);
-    // Threshold: max 1 typo for length 3, max 2 typos for length 4+
-    const maxAllowedDistance: number = term.length === 3 ? 1 : 2;
+    const maxAllowedDistance: number = term.length >= 6 ? 2 : 1;
     if (distance <= maxAllowedDistance) {
       const sim: number = 1 - distance / Math.max(term.length, word.length);
       return { score: 0.4 * sim, matched: true };
@@ -84,16 +113,88 @@ const FIELD_WEIGHTS: FieldWeights = {
   description: 1,
 };
 
-/**
- * Searches and ranks products based on relevance to query.
- * Prioritizes products matching BOTH/all query terms.
- */
-export function searchProducts(products: Product[], query: string): Product[] {
-  const cleanQuery: string = query.trim();
-  if (!cleanQuery) return products;
+function getNormalizedProductIds(product: Product): {
+  model: string;
+  ref: string;
+  crossRefs: string[];
+} {
+  return {
+    model: normalizeIdentifier(product.model),
+    ref: normalizeIdentifier(product.ref),
+    crossRefs: (product.crossReferences ?? []).map(normalizeIdentifier),
+  };
+}
 
+/**
+ * Searches and ranks products with match metadata so the UI can clearly
+ * distinguish exact part-number hits from text matches or honest no-matches.
+ */
+export function searchProductsWithMeta(
+  products: Product[],
+  query: string
+): ProductSearchResult {
+  const cleanQuery: string = query.trim();
+  if (!cleanQuery) {
+    return { items: products, matchKind: "text", exactCount: 0 };
+  }
+
+  const normalizedQuery = normalizeIdentifier(cleanQuery);
+
+  // 1. Exact identifier check (works even for multi-word inputs like "REF 20/925345")
+  if (normalizedQuery.length >= 3) {
+    const exactTiered: Array<{ product: Product; tier: number }> = [];
+    for (const product of products) {
+      const ids = getNormalizedProductIds(product);
+      if (ids.model === normalizedQuery) {
+        exactTiered.push({ product, tier: 1 });
+      } else if (ids.ref === normalizedQuery) {
+        exactTiered.push({ product, tier: 2 });
+      } else if (ids.crossRefs.includes(normalizedQuery)) {
+        exactTiered.push({ product, tier: 3 });
+      }
+    }
+
+    if (exactTiered.length > 0) {
+      exactTiered.sort((a, b) => a.tier - b.tier);
+      return {
+        items: exactTiered.map((entry) => entry.product),
+        matchKind: "exact-id",
+        exactCount: exactTiered.length,
+      };
+    }
+  }
+
+  // 2. For code-like queries (e.g. "20/925", "TQS-JCB", "99/999999"),
+  //    check prefix matches only and NEVER fall back to fuzzy numeric guesses.
+  if (isCodeLikeQuery(cleanQuery)) {
+    if (normalizedQuery.length >= 3) {
+      const prefixMatches: Product[] = [];
+      for (const product of products) {
+        const ids = getNormalizedProductIds(product);
+        if (
+          ids.model.startsWith(normalizedQuery) ||
+          ids.ref.startsWith(normalizedQuery) ||
+          ids.crossRefs.some((cr) => cr.startsWith(normalizedQuery))
+        ) {
+          prefixMatches.push(product);
+        }
+      }
+      if (prefixMatches.length > 0) {
+        return {
+          items: prefixMatches,
+          matchKind: "prefix-id",
+          exactCount: 0,
+        };
+      }
+    }
+    return { items: [], matchKind: "none", exactCount: 0 };
+  }
+
+  // 3. Text search with full-token ranking and alphabetic-only typo tolerance
   const queryTerms: string[] = tokenize(cleanQuery);
-  if (queryTerms.length === 0) return products;
+  if (queryTerms.length === 0) {
+    return { items: products, matchKind: "text", exactCount: 0 };
+  }
 
   const scoredProducts: ScoredProductItem[] = products
     .map((product: Product): ScoredProductItem => {
@@ -152,11 +253,22 @@ export function searchProducts(products: Product[], query: string): Product[] {
     })
     .filter((item: ScoredProductItem): boolean => item.matchedTermsCount > 0)
     .sort((a: ScoredProductItem, b: ScoredProductItem): number => {
+      // Strictly rank products matching ALL query terms ahead of partial matches
+      const aAll = a.matchedTermsCount === queryTerms.length ? 1 : 0;
+      const bAll = b.matchedTermsCount === queryTerms.length ? 1 : 0;
+      if (bAll !== aAll) return bAll - aAll;
       if (b.matchedTermsCount !== a.matchedTermsCount) {
         return b.matchedTermsCount - a.matchedTermsCount;
       }
       return b.totalScore - a.totalScore;
     });
 
-  return scoredProducts.map((item: ScoredProductItem): Product => item.product);
+  const items = scoredProducts.map(
+    (item: ScoredProductItem): Product => item.product
+  );
+  return {
+    items,
+    matchKind: items.length > 0 ? "text" : "none",
+    exactCount: 0,
+  };
 }

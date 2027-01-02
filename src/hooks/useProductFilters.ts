@@ -3,12 +3,17 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
 import { PRODUCTS } from "@/lib/data";
 import { Product } from "@/types/product";
-import { searchProducts } from "@/lib/search";
+import { searchProductsWithMeta } from "@/lib/search";
 import { UseProductFiltersReturn } from "@/types/product-filters";
+
+const VALID_CATEGORIES: Set<string> = new Set([
+  "all",
+  ...PRODUCTS.map((p: Product): string => p.category),
+]);
 
 /**
  * Custom hook to manage the state and URL syncing logic for product filtering,
- * debounced search input, interleaved category sorting, and infinite pagination.
+ * exact part-number / text search, category sorting, and pagination.
  */
 export function useProductFilters(): UseProductFiltersReturn {
   const router: ReturnType<typeof useRouter> = useRouter();
@@ -19,8 +24,11 @@ export function useProductFilters(): UseProductFiltersReturn {
   const mostUsedQuery: string | null = searchParams.get("mostUsed");
   const limitedQuery: string | null = searchParams.get("limited");
 
-  // Derive filter state directly from URL params
-  const active: string = categoryQuery ?? "all";
+  // Validate category query param so invalid URLs fall back cleanly to "all"
+  const active: string =
+    categoryQuery && VALID_CATEGORIES.has(categoryQuery)
+      ? categoryQuery
+      : "all";
   const showMostUsed: boolean = mostUsedQuery === "true";
   const showLimited: boolean = limitedQuery === "true";
 
@@ -50,7 +58,8 @@ export function useProductFilters(): UseProductFiltersReturn {
         } else {
           params.delete("search");
         }
-        router.push(`/products?${params.toString()}`, { scroll: false });
+        const qs = params.toString();
+        router.push(qs ? `/products?${qs}` : "/products", { scroll: false });
       }
     },
     300
@@ -65,7 +74,8 @@ export function useProductFilters(): UseProductFiltersReturn {
     } else {
       params.set("category", categoryId);
     }
-    router.push(`/products?${params.toString()}`, { scroll: false });
+    const qs = params.toString();
+    router.push(qs ? `/products?${qs}` : "/products", { scroll: false });
   };
 
   const handleMostUsedToggle = (): void => {
@@ -78,7 +88,8 @@ export function useProductFilters(): UseProductFiltersReturn {
     } else {
       params.delete("mostUsed");
     }
-    router.push(`/products?${params.toString()}`, { scroll: false });
+    const qs = params.toString();
+    router.push(qs ? `/products?${qs}` : "/products", { scroll: false });
   };
 
   const handleLimitedToggle = (): void => {
@@ -91,13 +102,20 @@ export function useProductFilters(): UseProductFiltersReturn {
     } else {
       params.delete("limited");
     }
-    router.push(`/products?${params.toString()}`, { scroll: false });
+    const qs = params.toString();
+    router.push(qs ? `/products?${qs}` : "/products", { scroll: false });
   };
 
-  // Filter products based on active filters & search query
+  const trimmedSearch = searchVal.trim();
+
+  // Search products with match metadata, then apply active facet filters
+  const searchResult = useMemo(
+    () => searchProductsWithMeta(PRODUCTS, trimmedSearch),
+    [trimmedSearch]
+  );
+
   const filtered: Product[] = useMemo((): Product[] => {
-    const searched: Product[] = searchProducts(PRODUCTS, searchVal);
-    return searched.filter((product: Product): boolean => {
+    return searchResult.items.filter((product: Product): boolean => {
       const matchesCategory: boolean =
         active === "all" || product.category === active;
       const matchesMostUsed: boolean =
@@ -106,11 +124,12 @@ export function useProductFilters(): UseProductFiltersReturn {
         !showLimited || product.stockStatus === "limited";
       return matchesCategory && matchesMostUsed && matchesLimited;
     });
-  }, [active, searchVal, showMostUsed, showLimited]);
+  }, [searchResult.items, active, showMostUsed, showLimited]);
 
-  // Interleave products across categories to avoid same-category clustering on All
+  // Interleave products across categories ONLY when browsing "All" with no search query.
+  // When searching, preserve exact/relevance ranking strictly.
   const displayList: Product[] = useMemo((): Product[] => {
-    if (active !== "all") return filtered;
+    if (active !== "all" || trimmedSearch.length > 0) return filtered;
     const groups: Record<string, Product[]> = {};
     filtered.forEach((p: Product): void => {
       (groups[p.category] ??= []).push(p);
@@ -131,13 +150,13 @@ export function useProductFilters(): UseProductFiltersReturn {
       });
     }
     return interleaved;
-  }, [filtered, active]);
+  }, [filtered, active, trimmedSearch]);
 
   const [visibleCount, setVisibleCount] = useState<number>(12);
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
 
   // Reset pagination whenever the active filter set changes
-  const filterFingerprint: string = `${active}|${searchVal}|${showMostUsed}|${showLimited}`;
+  const filterFingerprint: string = `${active}|${trimmedSearch}|${showMostUsed}|${showLimited}`;
   const [prevFingerprint, setPrevFingerprint] =
     useState<string>(filterFingerprint);
   if (filterFingerprint !== prevFingerprint) {
@@ -149,7 +168,6 @@ export function useProductFilters(): UseProductFiltersReturn {
   const loadMore = (): void => {
     if (visibleCount >= displayList.length || loadingMore) return;
     setLoadingMore(true);
-    // Simulate database fetch delay
     setTimeout((): void => {
       setVisibleCount((prev: number): number =>
         Math.min(prev + 12, displayList.length)
@@ -163,6 +181,14 @@ export function useProductFilters(): UseProductFiltersReturn {
     handleSearch("");
   };
 
+  const clearAllFilters = (): void => {
+    setSearchVal("");
+    router.push("/products", { scroll: false });
+  };
+
+  const hasActiveFilters: boolean =
+    active !== "all" || trimmedSearch.length > 0 || showMostUsed || showLimited;
+
   return {
     active,
     showMostUsed,
@@ -171,10 +197,15 @@ export function useProductFilters(): UseProductFiltersReturn {
     setSearchVal,
     handleSearch,
     clearSearch,
+    clearAllFilters,
     handleCategoryChange,
     handleMostUsedToggle,
     handleLimitedToggle,
     displayList,
+    totalCatalogCount: PRODUCTS.length,
+    matchKind: searchResult.matchKind,
+    exactCount: searchResult.matchKind === "exact-id" ? filtered.length : 0,
+    hasActiveFilters,
     visibleCount,
     loadingMore,
     loadMore,

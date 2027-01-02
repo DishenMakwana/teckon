@@ -32,3 +32,11 @@ export interface ProductFields {
   specs: string[];
   description: string[];
 }
+
+export type SearchMatchKind = "exact-id" | "prefix-id" | "text" | "none";
+
+export interface ProductSearchResult {
+  items: Product[];
+  matchKind: SearchMatchKind;
+  exactCount: number;
+}

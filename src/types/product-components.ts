@@ -1,10 +1,11 @@
 import type { Product } from "@/types/product";
 
-/** Props for the ProductCard grid tile component. */
+/** Props for the ProductCard grid/list tile component. */
 export interface ProductCardProps {
   product: Product;
   clickedSlug: string | null;
   setClickedSlug: (slug: string | null) => void;
+  viewMode?: "grid" | "list";
 }
 
 /** Props for the full-screen image zoom viewer on the product detail page. */
